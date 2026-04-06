@@ -1,6 +1,7 @@
 using FluentValidation;
 using Microsoft.EntityFrameworkCore;
 using Morsys.Api.Features.Orders.ReceiveOrder;
+using Morsys.Api.Features.Orders.GetOrders;
 using Morsys.Api.Infrastructure.Middleware;
 using Morsys.Api.Infrastructure.Persistence;
 
@@ -13,6 +14,7 @@ builder.Services.AddDbContext<MorsysDbContext>(options =>
 
 builder.Services.AddScoped<IValidator<ReceiveOrderRequest>, ReceiveOrderValidator>();
 builder.Services.AddScoped<ReceiveOrderHandler>();
+builder.Services.AddScoped<Morsys.Api.Features.Orders.GetOrders.GetOrdersHandler>();
 
 var app = builder.Build();
 
@@ -30,6 +32,7 @@ app.MapGet("/health", () => Results.Ok(new { status = "healthy", timestamp = Dat
    .WithTags("Health");
 
 app.MapReceiveOrderEndpoint();
+app.MapGetOrdersEndpoint();
 
 app.Run();
 

@@ -1,0 +1,54 @@
+<div class="order-list">
+  <div class="order-list__header">
+    <h1 class="order-list__title">Órdenes Activas</h1>
+  </div>
+
+  <div class="table-container">
+    <table class="morsys-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Estado</th>
+          <th>Creado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let order of orders()">
+          <td>{{ order.id | slice:0:8 }}...</td>
+          <td>
+            <span class="badge" [ngClass]="{
+              'badge--created': order.status === orderStatusEnum.Created,
+              'badge--inprogress': order.status === orderStatusEnum.InProgress,
+              'badge--completed': order.status === orderStatusEnum.Completed
+            }">
+              {{ order.status }}
+            </span>
+          </td>
+          <td>{{ order.createdAt | date:'short' }}</td>
+          <td>
+            <button class="btn btn--primary btn--sm" 
+                    [disabled]="order.status !== orderStatusEnum.Created"
+                    (click)="openReceiveModal(order.id)">
+              Recibir
+            </button>
+          </td>
+        </tr>
+        <tr *ngIf="orders().length === 0">
+          <td colspan="4" class="text-center text-muted py-8">
+            No hay órdenes disponibles.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Modal Overlay Condition -->
+@if (selectedOrderId()) {
+  <app-receive-order-modal 
+    [orderId]="selectedOrderId()!"
+    (orderReceived)="onOrderReceived()"
+    (cancelled)="closeModal()">
+  </app-receive-order-modal>
+}
