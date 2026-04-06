@@ -32,6 +32,12 @@ public class MorsysDbContext(DbContextOptions<MorsysDbContext> options) : DbCont
             entity.Property(o => o.OrderNumber).IsRequired().HasMaxLength(50);
             entity.Property(o => o.ProductName).IsRequired().HasMaxLength(200);
             entity.Property(o => o.Status).HasConversion<string>().HasMaxLength(20);
+            entity.Property(o => o.Priority).HasConversion<string>().HasMaxLength(20);
+            entity.Property(o => o.LotNumber).HasMaxLength(50);
+            entity.Property(o => o.Vendor).HasMaxLength(100);
+            entity.Property(o => o.CustomerName).HasMaxLength(100);
+            entity.Property(o => o.WeightKg).HasPrecision(18, 2);
+            
             entity.HasOne(o => o.Location)
                   .WithMany(l => l.Orders)
                   .HasForeignKey(o => o.LocationId)

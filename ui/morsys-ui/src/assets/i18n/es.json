@@ -10,13 +10,34 @@
     "TABLE_ORDERS": "Órdenes Activas",
     "DEV_TOOLS": "Herramientas de Desarrollo",
     "DEV_GENERATE": "Generar Orden Aleatoria",
-    "NO_ORDERS": "No hay órdenes disponibles."
+    "NO_ORDERS": "No hay órdenes disponibles.",
+    "FIELDS": {
+      "ORDER_NUMBER": "NRO ORDEN",
+      "PRODUCT": "Producto",
+      "QUANTITY": "Cant.",
+      "PRIORITY": "Prioridad",
+      "LOT": "Lote",
+      "VENDOR": "Proveedor",
+      "WEIGHT": "Peso (kg)",
+      "CUSTOMER": "Cliente",
+      "ESTIMATED_DATE": "Entrega Est.",
+      "STATUS": "Estado",
+      "CREATED": "Creado",
+      "ACTIONS": "Acciones"
+    }
+  },
+  "CREATE": {
+    "TITLE": "Nueva Orden Manual",
+    "SAVE": "Guardar Orden",
+    "CANCEL": "Cancelar",
+    "PROPERTIES": "Propiedades de Carga",
+    "LOGISTICS": "Logística y Entrega"
   },
   "RECEIVE": {
     "TITLE": "Recibir Orden",
     "LOCATION_CODE": "Código de Localización",
     "PLACEHOLDER": "Ej: A1, B1...",
-    "NEW_LOCATION_WARNING": "ℹ️ Se creará una nueva ubicación automáticamente",
+    "NEW_LOCATION_WARNING": "Se creará una nueva ubicación automáticamente",
     "CANCEL": "Cancelar",
     "CONFIRM": "Confirmar Recepción",
     "PROCESSING": "Procesando...",

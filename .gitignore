@@ -1,8 +1,47 @@
-src/Morsys.Api/obj/**
-src/Morsys.Api/bin/**
-tests/Morsys.Tests.Integration/obj/**
-tests/Morsys.Tests.Integration/bin/**
-tests/Morsys.Tests.Unit/obj/**
-tests/Morsys.Tests.Unit/bin/**
-ui/morsys-ui/node_modules/**
-ui/morsys-ui/dist/**
+# .gitignore for .NET & Angular (Morsys)
+
+# .NET
+bin/
+obj/
+*.user
+*.userosscache
+*.sln.doccache
+.vs/
+.idea/
+.vscode/
+
+# Angular
+node_modules/
+dist/
+.angular/
+.npm/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Docker
+.dockerignore
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Antigravity / Brain
+.gemini/
+.planning/
+.agents/
+.agent/
+_agents/
+_agent/
+brain/
+walkthrough.md
+implementation_plan.md
+task.md
+high_density_grid_*.png
+phase10_verification_*.webp
+order_created_successfully_*.png
+phase10_random_fix_verification_*.webp
+src/Morsys.Api/obj/
+src/Morsys.Api/bin/
+

@@ -1,6 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
 using Morsys.Api.Features.Orders.CreateOrder;
+using Morsys.Api.Infrastructure.Persistence.Entities;
 using Xunit;
 
 namespace Morsys.Tests.Integration.Features.Orders;
@@ -20,7 +21,15 @@ public class CreateOrderTests : IClassFixture<MorsysApiFactory>
     public async Task CreateOrder_WithValidData_ShouldReturnCreated()
     {
         // Arrange
-        var request = new CreateOrderRequest("Industrial Motor V8", 5);
+        var request = new CreateOrderRequest(
+            "Industrial Motor V8", 
+            5, 
+            OrderPriority.High, 
+            "Bosch", 
+            "LOT-123", 
+            45.5m, 
+            "Major Client", 
+            DateTime.UtcNow.AddDays(7));
 
         // Act
         var response = await _client.PostAsJsonAsync("/api/orders", request);

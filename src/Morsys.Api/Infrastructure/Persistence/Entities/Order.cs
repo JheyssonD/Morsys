@@ -7,6 +7,12 @@ public class Order
     public OrderStatus Status { get; set; } = OrderStatus.Created;
     public required string ProductName { get; set; }
     public int Quantity { get; set; }
+    public OrderPriority Priority { get; set; } = OrderPriority.Medium;
+    public string? LotNumber { get; set; }
+    public string? Vendor { get; set; }
+    public decimal? WeightKg { get; set; }
+    public string? CustomerName { get; set; }
+    public DateTime? EstimatedDeliveryDate { get; set; }
 
     public Guid? LocationId { get; set; }
     public Location? Location { get; set; }

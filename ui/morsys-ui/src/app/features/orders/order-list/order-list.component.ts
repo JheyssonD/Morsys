@@ -1,8 +1,9 @@
 import { Component, OnInit, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { OrderService } from '../../../core/services/order.service';
-import { Order, OrderStatus } from '../../../core/models/order.model';
+import { Order, OrderStatus, OrderPriority } from '../../../core/models/order.model';
 import { ReceiveOrderModalComponent } from '../receive-order-modal/receive-order-modal.component';
+import { CreateOrderModalComponent } from '../create-order-modal/create-order-modal.component';
 import { LoadingService } from '../../../core/services/loading.service';
 import { NotificationService } from '../../../core/services/notification.service';
 import { TranslateModule } from '@ngx-translate/core';
@@ -12,7 +13,7 @@ import { MESSAGES } from '../../../core/constants/messages';
 @Component({
   selector: 'app-order-list',
   standalone: true,
-  imports: [CommonModule, ReceiveOrderModalComponent, TranslateModule],
+  imports: [CommonModule, ReceiveOrderModalComponent, CreateOrderModalComponent, TranslateModule],
   templateUrl: './order-list.component.html',
   styleUrls: ['./order-list.component.scss']
 })
@@ -20,10 +21,11 @@ export class OrderListComponent implements OnInit {
   orders = signal<Order[]>([]);
   totalOrders = signal<number>(0);
   skip = signal<number>(0);
-  take = signal<number>(5); // default pagesize
+  take = signal<number>(10); // Standard for high density
   environment = environment;
   
   selectedOrderId = signal<string | null>(null);
+  showCreateModal = signal<boolean>(false);
 
   // Pagination computations
   currentPage = computed(() => Math.floor(this.skip() / this.take()) + 1);
@@ -51,6 +53,20 @@ export class OrderListComponent implements OnInit {
     });
   }
 
+  openCreateModal(): void {
+    this.showCreateModal.set(true);
+  }
+
+  closeCreateModal(): void {
+    this.showCreateModal.set(false);
+  }
+
+  onOrderCreated(): void {
+    this.closeCreateModal();
+    this.notificationService.success('Orden creada exitosamente');
+    this.loadOrders();
+  }
+
   nextPage(): void {
     if (this.hasNextPage()) {
       this.skip.update(s => s + this.take());
@@ -73,10 +89,22 @@ export class OrderListComponent implements OnInit {
   }
 
   createRandomOrder(): void {
-    const randomProduct = ['Filtro Aire', 'Bujías Set', 'Pastillas Freno', 'Aceite Motor', 'Motor V8', 'Eje Transmisión'][Math.floor(Math.random() * 6)];
-    const randomQty = Math.floor(Math.random() * 50) + 1;
+    const randomProduct = ['Motor Axial V8', 'Filtro Aire Industrial', 'Bujías Set G-20', 'Aceite Sintético 5W40', 'Eje de Transmisión'][Math.floor(Math.random() * 5)];
+    const randomQty = Math.floor(Math.random() * 100) + 1;
+    const randomVendor = ['Bosch Industrial', 'Siemens Logistics', 'Generic Parts Co.', 'Morsys Global'][Math.floor(Math.random() * 4)];
+    const randomPriority = [OrderPriority.Low, OrderPriority.Medium, OrderPriority.High][Math.floor(Math.random() * 3)];
     
-    this.orderService.createOrder(randomProduct, randomQty).subscribe({
+    const request: Partial<Order> = {
+      productName: randomProduct,
+      quantity: randomQty,
+      priority: randomPriority,
+      vendor: randomVendor,
+      lotNumber: `LOT-${Math.floor(Math.random() * 9000) + 1000}`,
+      customerName: 'Cliente Demo VIP',
+      weightKg: (Math.random() * 50) + 1
+    };
+
+    this.orderService.createOrder(request).subscribe({
       next: () => {
         this.notificationService.success(MESSAGES.ORDERS.CREATE_SUCCESS(randomProduct));
         this.loadOrders();

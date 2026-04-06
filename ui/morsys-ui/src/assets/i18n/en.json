@@ -10,7 +10,28 @@
     "TABLE_ORDERS": "Active Orders",
     "DEV_TOOLS": "Developer Tools",
     "DEV_GENERATE": "Generate Random Order",
-    "NO_ORDERS": "No orders available."
+    "NO_ORDERS": "No orders available.",
+    "FIELDS": {
+      "ORDER_NUMBER": "ORDER NO",
+      "PRODUCT": "Product",
+      "QUANTITY": "Qty",
+      "PRIORITY": "Priority",
+      "LOT": "Lot",
+      "VENDOR": "Vendor",
+      "WEIGHT": "Weight (kg)",
+      "CUSTOMER": "Customer",
+      "ESTIMATED_DATE": "Est. Delivery",
+      "STATUS": "Status",
+      "CREATED": "Created",
+      "ACTIONS": "Actions"
+    }
+  },
+  "CREATE": {
+    "TITLE": "New Manual Order",
+    "SAVE": "Save Order",
+    "CANCEL": "Cancel",
+    "PROPERTIES": "Cargo Properties",
+    "LOGISTICS": "Logistics & Delivery"
   },
   "RECEIVE": {
     "TITLE": "Receive Order",
