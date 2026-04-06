@@ -35,7 +35,7 @@ export class OrderListComponent implements OnInit {
   loadOrders(): void {
     this.orderService.getOrders().subscribe({
       next: (data) => this.orders.set(data),
-      error: (err) => this.notificationService.error(err.error?.message || MESSAGES.ORDERS.LOAD_ERROR)
+      error: (err) => this.notificationService.error(err.error?.code || err.error?.message || MESSAGES.ORDERS.LOAD_ERROR)
     });
   }
 
@@ -49,7 +49,7 @@ export class OrderListComponent implements OnInit {
         this.loadOrders();
       },
       error: (err) => {
-        this.notificationService.error(err.error?.message || MESSAGES.ORDERS.CREATE_ERROR);
+        this.notificationService.error(err.error?.code || err.error?.message || MESSAGES.ORDERS.CREATE_ERROR);
       }
     });
   }

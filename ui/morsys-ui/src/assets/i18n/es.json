@@ -1,0 +1,25 @@
+{
+  "ORDER_NOT_CREATED": "El pedido no se encuentra en estado 'Creado'.",
+  "NOT_FOUND": "Elemento no encontrado.",
+  "BAD_REQUEST": "Errores de validación en la petición.",
+  "INTERNAL_ERROR": "Ocurrió un error general en el sistema.",
+  "APP": {
+    "HEADER_TITLE": "MORSYS",
+    "HEADER_SUBTITLE": "Sistema de Recepción de Órdenes",
+    "NEW_ORDER": "+ Nueva Orden",
+    "TABLE_ORDERS": "Órdenes Activas",
+    "DEV_TOOLS": "Herramientas de Desarrollo",
+    "DEV_GENERATE": "Generar Orden Aleatoria",
+    "NO_ORDERS": "No hay órdenes disponibles."
+  },
+  "RECEIVE": {
+    "TITLE": "Recibir Orden",
+    "LOCATION_CODE": "Código de Localización",
+    "PLACEHOLDER": "Ej: A1, B1...",
+    "NEW_LOCATION_WARNING": "ℹ️ Se creará una nueva ubicación automáticamente",
+    "CANCEL": "Cancelar",
+    "CONFIRM": "Confirmar Recepción",
+    "PROCESSING": "Procesando...",
+    "SUCCESS": "Orden {{id}} recibida correctamente en {{location}}."
+  }
+}

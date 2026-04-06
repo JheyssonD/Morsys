@@ -1,8 +1,19 @@
 <header class="app-header">
-  <div class="app-header__container">
-    <h1 class="app-header__title">MORSYS <span class="app-header__subtitle">Manufacturing</span></h1>
+  <div class="app-header__logo">
+    <div class="logo">
+      <span class="logo__icon">🏭</span>
+      <div>
+        <h1 class="logo__title">MORSYS</h1>
+        <span class="logo__subtitle">Sistema de Recepción de Órdenes</span>
+      </div>
+    </div>
+  </div>
+  <div class="language-picker" style="display: flex; gap: 8px;">
+    <button class="btn" [class.btn--primary]="currentLang() === 'es'" [class.btn--outline]="currentLang() !== 'es'" (click)="setLanguage('es')">ES</button>
+    <button class="btn" [class.btn--primary]="currentLang() === 'en'" [class.btn--outline]="currentLang() !== 'en'" (click)="setLanguage('en')">EN</button>
   </div>
 </header>
+
 <main class="app-main">
   <router-outlet></router-outlet>
   <app-toast></app-toast>

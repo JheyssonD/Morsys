@@ -1,0 +1,25 @@
+{
+  "ORDER_NOT_CREATED": "The order is not in 'Created' state.",
+  "NOT_FOUND": "Entity not found.",
+  "BAD_REQUEST": "Request validation errors occurred.",
+  "INTERNAL_ERROR": "An unexpected system error occurred.",
+  "APP": {
+    "HEADER_TITLE": "MORSYS",
+    "HEADER_SUBTITLE": "Order Receiving System",
+    "NEW_ORDER": "+ New Order",
+    "TABLE_ORDERS": "Active Orders",
+    "DEV_TOOLS": "Developer Tools",
+    "DEV_GENERATE": "Generate Random Order",
+    "NO_ORDERS": "No orders available."
+  },
+  "RECEIVE": {
+    "TITLE": "Receive Order",
+    "LOCATION_CODE": "Location Code",
+    "PLACEHOLDER": "Ex: A1, B1...",
+    "NEW_LOCATION_WARNING": "ℹ️ A new location will be created automatically",
+    "CANCEL": "Cancel",
+    "CONFIRM": "Confirm Reception",
+    "PROCESSING": "Processing...",
+    "SUCCESS": "Order {{id}} received successfully in {{location}}."
+  }
+}

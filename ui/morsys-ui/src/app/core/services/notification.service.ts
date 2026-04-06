@@ -1,4 +1,5 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable, signal, inject } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 
 export enum NotificationType {
   Success = 'success',
@@ -16,15 +17,18 @@ export interface ToastMessage {
   providedIn: 'root'
 })
 export class NotificationService {
+  private translate = inject(TranslateService);
   private toastCounter = 0;
   toasts = signal<ToastMessage[]>([]);
 
   success(message: string): void {
-    this.addToast(message, NotificationType.Success);
+    const translation = this.translate.instant(message);
+    this.addToast(translation !== message ? translation : message, NotificationType.Success);
   }
 
-  error(message: string): void {
-    this.addToast(message, NotificationType.Error);
+  error(messageOrKey: string): void {
+    const translation = this.translate.instant(messageOrKey);
+    this.addToast(translation !== messageOrKey ? translation : messageOrKey, NotificationType.Error);
   }
 
   private addToast(message: string, type: NotificationType): void {

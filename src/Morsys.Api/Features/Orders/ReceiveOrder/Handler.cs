@@ -1,6 +1,9 @@
 using Microsoft.EntityFrameworkCore;
 using Morsys.Api.Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
+using Morsys.Api.Infrastructure.Persistence;
 using Morsys.Api.Infrastructure.Persistence.Entities;
+using Morsys.Api.Infrastructure.Exceptions;
 
 namespace Morsys.Api.Features.Orders.ReceiveOrder;
 
@@ -13,7 +16,7 @@ public class ReceiveOrderHandler(MorsysDbContext context)
 
         if (order.Status != OrderStatus.Created)
         {
-            throw new InvalidOperationException("Order is not in Created status.");
+            throw new BusinessException("ORDER_NOT_CREATED", "Order is not in Created status.");
         }
 
         using var transaction = await context.Database.BeginTransactionAsync(cancellationToken);

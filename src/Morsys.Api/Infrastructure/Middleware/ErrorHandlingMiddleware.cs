@@ -1,9 +1,11 @@
 using System.Net;
 using System.Text.Json;
+using Microsoft.Extensions.Localization;
+using Morsys.Api.Infrastructure.Exceptions;
 
 namespace Morsys.Api.Infrastructure.Middleware;
 
-public sealed class ErrorHandlingMiddleware(RequestDelegate next, ILogger<ErrorHandlingMiddleware> logger)
+public sealed class ErrorHandlingMiddleware(RequestDelegate next, ILogger<ErrorHandlingMiddleware> logger, IStringLocalizer<ErrorHandlingMiddleware> localizer)
 {
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
@@ -25,10 +27,14 @@ public sealed class ErrorHandlingMiddleware(RequestDelegate next, ILogger<ErrorH
         }
     }
 
-    private static async Task WriteErrorAsync(HttpContext context, Exception exception)
+    private async Task WriteErrorAsync(HttpContext context, Exception exception)
     {
         var (statusCode, error) = exception switch
         {
+            BusinessException be => (
+                HttpStatusCode.Conflict,
+                ApiError.From(be.ErrorCode, localizer[be.ErrorCode].ResourceNotFound ? be.Message : localizer[be.ErrorCode].Value)),
+
             BadHttpRequestException => (
                 HttpStatusCode.BadRequest,
                 ApiError.From("BAD_REQUEST", exception.Message)),

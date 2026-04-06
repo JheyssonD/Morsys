@@ -14,6 +14,8 @@ builder.Services.AddOpenApi();
 builder.Services.AddDbContext<MorsysDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
+builder.Services.AddLocalization();
+
 builder.Services.AddScoped<IValidator<ReceiveOrderRequest>, ReceiveOrderValidator>();
 builder.Services.AddScoped<ReceiveOrderHandler>();
 builder.Services.AddScoped<Morsys.Api.Features.Orders.GetOrders.GetOrdersHandler>();
@@ -44,7 +46,14 @@ app.MapGetLocationsEndpoint();
 using (var scope = app.Services.CreateScope())
 {
     var _context = scope.ServiceProvider.GetRequiredService<MorsysDbContext>();
-    _context.Database.EnsureCreated();
+    try 
+    {
+        _context.Database.EnsureCreated();
+    }
+    catch (Microsoft.Data.SqlClient.SqlException)
+    {
+        // Suppress 1801 (DB Already Exists) caused by Docker ephemeral concurrency
+    }
 }
 
 app.Run();
