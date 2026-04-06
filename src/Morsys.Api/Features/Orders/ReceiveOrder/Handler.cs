@@ -16,7 +16,7 @@ public class ReceiveOrderHandler(MorsysDbContext context)
 
         if (order.Status != OrderStatus.Created)
         {
-            throw new BusinessException("ORDER_NOT_CREATED", "Order is not in Created status.");
+            throw new BusinessException("INVALID_TRANSITION", "Solo se pueden recibir órdenes en estado 'Created'");
         }
 
         using var transaction = await context.Database.BeginTransactionAsync(cancellationToken);

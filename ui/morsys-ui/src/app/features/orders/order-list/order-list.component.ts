@@ -9,11 +9,12 @@ import { NotificationService } from '../../../core/services/notification.service
 import { TranslateModule } from '@ngx-translate/core';
 import { environment } from '../../../../environments/environment';
 import { MESSAGES } from '../../../core/constants/messages';
+import { OrderHistoryModalComponent } from '../order-history-modal/order-history-modal.component';
 
 @Component({
   selector: 'app-order-list',
   standalone: true,
-  imports: [CommonModule, ReceiveOrderModalComponent, CreateOrderModalComponent, TranslateModule],
+  imports: [CommonModule, ReceiveOrderModalComponent, CreateOrderModalComponent, OrderHistoryModalComponent, TranslateModule],
   templateUrl: './order-list.component.html',
   styleUrls: ['./order-list.component.scss']
 })
@@ -26,6 +27,8 @@ export class OrderListComponent implements OnInit {
   
   selectedOrderId = signal<string | null>(null);
   showCreateModal = signal<boolean>(false);
+  showHistoryModal = signal<boolean>(false);
+  selectedOrderForHistory = signal<Order | null>(null);
 
   // Pagination computations
   currentPage = computed(() => Math.floor(this.skip() / this.take()) + 1);
@@ -117,6 +120,16 @@ export class OrderListComponent implements OnInit {
 
   openReceiveModal(id: string): void {
     this.selectedOrderId.set(id);
+  }
+
+  openHistoryModal(order: Order): void {
+    this.selectedOrderForHistory.set(order);
+    this.showHistoryModal.set(true);
+  }
+
+  closeHistoryModal(): void {
+    this.showHistoryModal.set(false);
+    this.selectedOrderForHistory.set(null);
   }
 
   closeModal(): void {

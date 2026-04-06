@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Order, ReceiveOrderRequest } from '../models/order.model';
+import { Order, ReceiveOrderRequest, OrderHistoryResponse } from '../models/order.model';
 
 export interface PaginatedList<T> {
   data: T[];
@@ -25,7 +25,11 @@ export class OrderService {
     return this.http.get<PaginatedList<Order>>(this.apiUrl, { params });
   }
 
-  createOrder(productName: string, quantity: number): Observable<{ id: string }> {
-    return this.http.post<{ id: string }>(this.apiUrl, { productName, quantity });
+  getOrderHistory(id: string): Observable<OrderHistoryResponse> {
+    return this.http.get<OrderHistoryResponse>(`${this.apiUrl}/${id}/history`);
+  }
+
+  createOrder(request: Partial<Order>): Observable<{ id: string }> {
+    return this.http.post<{ id: string }>(this.apiUrl, request);
   }
 }

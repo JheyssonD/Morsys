@@ -22,11 +22,20 @@
       "CUSTOMER": "Cliente",
       "ESTIMATED_DATE": "Entrega Est.",
       "STATUS": "Estado",
-      "CREATED": "Creado",
-      "ACTIONS": "Acciones"
+      "PAGINATION": {
+        "SHOW": "Mostrar:",
+        "INFO": "Mostrando {{current}} de {{total}} registros",
+        "PAGE": "Pág. {{current}} / {{total}}"
+      },
+      "ACTIONS": {
+        "RECEIVE": "Recibir",
+        "FINISH": "Finalizar",
+        "DETAILS": "Detalles",
+        "HISTORY": "Ver Historial"
+      }
     }
   },
-  "CREATE": {
+  "RECEIVE_MODAL": {
     "TITLE": "Nueva Orden Manual",
     "SAVE": "Guardar Orden",
     "CANCEL": "Cancelar",

@@ -96,12 +96,28 @@
             <td class="px-6 py-4 text-sm text-gray-400 font-medium">{{ order.createdAt | date:'short' }}</td>
             <!-- Sticky Actions Column -->
             <td class="sticky right-0 z-20 bg-white group-hover:bg-gray-50/80 px-6 py-4 border-l border-gray-50 text-center shadow-[-4px_0_10px_-4px_rgba(0,0,0,0.05)]">
-              @if (order.status === 'Created') {
-                <button (click)="openReceiveModal(order.id)" 
-                        class="px-4 py-1.5 bg-aquamarine/20 text-aquamarine-darkest hover:bg-aquamarine text-xs font-black rounded-lg transition-all active:scale-95 uppercase tracking-widest">
-                  Logística
-                </button>
-              }
+              <div class="flex items-center justify-center gap-2">
+                @if (order.status === 'Created') {
+                  <button (click)="openReceiveModal(order.id)" 
+                          class="px-4 py-1.5 bg-aquamarine/20 text-aquamarine-darkest hover:bg-aquamarine text-xs font-black rounded-lg transition-all active:scale-95 uppercase tracking-widest whitespace-nowrap">
+                    {{ 'APP.ACTIONS.RECEIVE' | translate }}
+                  </button>
+                } @else if (order.status === 'InProgress') {
+                  <button (click)="openHistoryModal(order)"
+                          class="p-2 border-2 border-gray-100 text-gray-400 hover:text-blue-600 hover:border-blue-100 rounded-lg transition-all active:scale-95 shadow-sm bg-white"
+                          title="Ver Historial">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                  </button>
+                  <button class="px-4 py-1.5 bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white text-xs font-black rounded-lg transition-all active:scale-95 uppercase tracking-widest whitespace-nowrap border border-blue-100">
+                    {{ 'APP.ACTIONS.FINISH' | translate }}
+                  </button>
+                } @else {
+                  <button (click)="openHistoryModal(order)"
+                          class="px-4 py-1.5 border-2 border-gray-100 text-gray-500 hover:border-gray-900 hover:text-gray-900 text-xs font-black rounded-lg transition-all active:scale-95 uppercase tracking-widest whitespace-nowrap mt-1">
+                    {{ 'APP.ACTIONS.DETAILS' | translate }}
+                  </button>
+                }
+              </div>
             </td>
           </tr>
         } @empty {
@@ -176,4 +192,12 @@
     (closed)="closeCreateModal()"
     (orderCreated)="onOrderCreated()">
   </app-create-order-modal>
+}
+
+@if (showHistoryModal() && selectedOrderForHistory()) {
+  <app-order-history-modal
+    [orderId]="selectedOrderForHistory()!.id"
+    [orderNumber]="selectedOrderForHistory()!.orderNumber"
+    (closed)="closeHistoryModal()">
+  </app-order-history-modal>
 }

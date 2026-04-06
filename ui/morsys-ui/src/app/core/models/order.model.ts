@@ -4,19 +4,43 @@ export enum OrderStatus {
   Completed = 'Completed'
 }
 
+export enum OrderPriority {
+  Low = 'Low',
+  Medium = 'Medium',
+  High = 'High'
+}
+
 export interface Order {
   id: string;
   orderNumber: string;
-  status: OrderStatus;
   productName: string;
   quantity: number;
+  priority: string;
+  status: OrderStatus;
+  createdAt: string;
+  vendor?: string;
+  lotNumber?: string;
+  weightKg?: number;
+  customerName?: string;
+  estimatedDeliveryDate?: string;
   locationId?: string;
-  createdAt: Date;
-  receivedAt?: Date;
+  receivedAt?: string;
 }
 
 export interface ReceiveOrderRequest {
   locationCode: string;
+}
+
+export interface OrderHistoryItem {
+  eventType: string;
+  timestamp: string;
+  description: string;
+  metadata?: string;
+}
+
+export interface OrderHistoryResponse {
+  orderId: string;
+  events: OrderHistoryItem[];
 }
 
 export interface ReceiveOrderResponse {

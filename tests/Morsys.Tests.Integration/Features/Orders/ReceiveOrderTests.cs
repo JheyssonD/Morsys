@@ -46,4 +46,36 @@ public class ReceiveOrderTests : IClassFixture<MorsysApiFactory>
         // Assert
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
     }
+
+    [Fact]
+    public async Task ReceiveOrder_WhenStatusIsNotCreated_ShouldReturnBadRequest()
+    {
+        // Arrange
+        var orderId = Guid.NewGuid();
+        using (var scope = _factory.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<MorsysDbContext>();
+            var location = await db.Locations.FindAsync(Guid.Parse("00000000-0000-0000-0000-000000000001"));
+            
+            db.Orders.Add(new Order
+            {
+                Id = orderId,
+                OrderNumber = "TEST-002",
+                ProductName = "Test Engine",
+                Quantity = 10,
+                Status = OrderStatus.InProgress // Invalid state for Receive
+            });
+            await db.SaveChangesAsync();
+        }
+
+        var request = new { LocationCode = "A1" };
+
+        // Act
+        var response = await _client.PostAsJsonAsync($"/api/orders/{orderId}/receive", request);
+
+        // Assert
+        Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
+        var content = await response.Content.ReadAsStringAsync();
+        Assert.Contains("INVALID_TRANSITION", content);
+    }
 }

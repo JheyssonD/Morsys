@@ -4,6 +4,7 @@ using Morsys.Api.Features.Orders.ReceiveOrder;
 using Morsys.Api.Features.Orders.GetOrders;
 using Morsys.Api.Features.Orders.CreateOrder;
 using Morsys.Api.Features.Locations.GetLocations;
+using Morsys.Api.Features.Orders.GetOrderHistory;
 using Morsys.Api.Infrastructure.Middleware;
 using Morsys.Api.Infrastructure.Persistence;
 
@@ -22,6 +23,8 @@ builder.Services.AddScoped<Morsys.Api.Features.Orders.GetOrders.GetOrdersHandler
 builder.Services.AddScoped<IValidator<CreateOrderRequest>, CreateOrderValidator>();
 builder.Services.AddScoped<CreateOrderHandler>();
 builder.Services.AddScoped<GetLocationsHandler>();
+
+builder.Services.AddScoped<GetOrderHistoryHandler>();
 
 var app = builder.Build();
 
@@ -42,6 +45,7 @@ app.MapReceiveOrderEndpoint();
 app.MapGetOrdersEndpoint();
 app.MapCreateOrderEndpoint();
 app.MapGetLocationsEndpoint();
+app.MapGetOrderHistoryEndpoint();
 
 using (var scope = app.Services.CreateScope())
 {
