@@ -1,4 +1,6 @@
+using FluentValidation;
 using Microsoft.EntityFrameworkCore;
+using Morsys.Api.Features.Orders.ReceiveOrder;
 using Morsys.Api.Infrastructure.Middleware;
 using Morsys.Api.Infrastructure.Persistence;
 
@@ -8,6 +10,9 @@ builder.Services.AddOpenApi();
 
 builder.Services.AddDbContext<MorsysDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddScoped<IValidator<ReceiveOrderRequest>, ReceiveOrderValidator>();
+builder.Services.AddScoped<ReceiveOrderHandler>();
 
 var app = builder.Build();
 
@@ -23,6 +28,8 @@ app.UseHttpsRedirection();
 app.MapGet("/health", () => Results.Ok(new { status = "healthy", timestamp = DateTime.UtcNow }))
    .WithName("HealthCheck")
    .WithTags("Health");
+
+app.MapReceiveOrderEndpoint();
 
 app.Run();
 

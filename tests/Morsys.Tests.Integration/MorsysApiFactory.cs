@@ -22,7 +22,7 @@ public class MorsysApiFactory : WebApplicationFactory<Program>
             {
                 // In a real environment we'd use Testcontainers here, 
                 // but since the Docker DB is standard, we point to a test database in the same instance
-                options.UseSqlServer("Server=localhost,1433;Database=MorsysDb_Test;User Id=sa;Password=Morsys@Dev2024!;TrustServerCertificate=True;");
+                options.UseSqlServer("Server=localhost,14333;Database=MorsysDb_Test;User Id=sa;Password=Morsys@Dev2024!;TrustServerCertificate=True;");
             });
 
             // Ensure DB is created
