@@ -1,9 +1,15 @@
 import { Injectable, signal } from '@angular/core';
 
+export enum NotificationType {
+  Success = 'success',
+  Error = 'error',
+  Info = 'info'
+}
+
 export interface ToastMessage {
   id: number;
   message: string;
-  type: 'success' | 'error' | 'info';
+  type: NotificationType;
 }
 
 @Injectable({
@@ -14,14 +20,14 @@ export class NotificationService {
   toasts = signal<ToastMessage[]>([]);
 
   success(message: string): void {
-    this.addToast(message, 'success');
+    this.addToast(message, NotificationType.Success);
   }
 
   error(message: string): void {
-    this.addToast(message, 'error');
+    this.addToast(message, NotificationType.Error);
   }
 
-  private addToast(message: string, type: 'success' | 'error' | 'info'): void {
+  private addToast(message: string, type: NotificationType): void {
     const id = ++this.toastCounter;
     this.toasts.update(t => [...t, { id, message, type }]);
 

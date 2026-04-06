@@ -1,8 +1,9 @@
-import { Component, EventEmitter, Input, Output, signal } from '@angular/core';
+import { Component, EventEmitter, inject, Input, OnInit, Output, signal, computed } from '@angular/core';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
-import { HttpErrorResponse } from '@angular/common/http';
 import { OrderService } from '../../../core/services/order.service';
+import { LocationService, Location } from '../../../core/services/location.service';
+import { MESSAGES } from '../../../core/constants/messages';
 
 @Component({
   selector: 'app-receive-order-modal',
@@ -11,39 +12,65 @@ import { OrderService } from '../../../core/services/order.service';
   templateUrl: './receive-order-modal.component.html',
   styleUrls: ['./receive-order-modal.component.scss']
 })
-export class ReceiveOrderModalComponent {
-  @Input({ required: true }) orderId!: string;
-  @Output() orderReceived = new EventEmitter<void>();
+export class ReceiveOrderModalComponent implements OnInit {
+  @Input() orderId!: string;
   @Output() cancelled = new EventEmitter<void>();
+  @Output() orderReceived = new EventEmitter<string>(); // Emits the location code used
 
-  locationCodeControl = new FormControl('', [Validators.required]);
+  receiveForm: FormGroup;
   isSubmitting = signal(false);
-  errorMessage = signal<string | null>(null);
+  errorMessage = signal('');
+  
+  knownLocations = signal<Location[]>([]);
 
-  constructor(private orderService: OrderService) {}
+  typedLocation = signal<string>('');
+  isNewLocation = computed(() => {
+    const code = this.typedLocation()?.trim()?.toUpperCase();
+    if (!code) return false;
+    return !this.knownLocations().some(l => l.code.toUpperCase() === code);
+  });
 
-  confirm(): void {
-    if (this.locationCodeControl.invalid) return;
+  private orderService = inject(OrderService);
+  private locationService = inject(LocationService);
+
+  constructor(private fb: FormBuilder) {
+    this.receiveForm = this.fb.group({
+      locationCode: ['', Validators.required]
+    });
+    
+    this.receiveForm.get('locationCode')?.valueChanges.subscribe(val => {
+      this.typedLocation.set(val);
+    });
+  }
+
+  ngOnInit(): void {
+    this.locationService.getLocations().subscribe({
+      next: (locs) => this.knownLocations.set(locs),
+      error: () => console.warn(MESSAGES.LOCATIONS.LOAD_ERROR)
+    });
+  }
+
+  onSubmit(): void {
+    if (this.receiveForm.invalid) return;
 
     this.isSubmitting.set(true);
-    this.errorMessage.set(null);
-
-    const locationCode = this.locationCodeControl.value!;
+    this.errorMessage.set('');
+    
+    const locationCode = this.receiveForm.value.locationCode;
 
     this.orderService.receiveOrder(this.orderId, locationCode).subscribe({
       next: () => {
         this.isSubmitting.set(false);
-        this.orderReceived.emit();
+        this.orderReceived.emit(locationCode.toUpperCase()); // Return the parsed string
       },
-      error: (error: HttpErrorResponse) => {
+      error: (err) => {
         this.isSubmitting.set(false);
-        const msg = error.error?.message || 'Ocurrió un error al intentar recibir la orden.';
-        this.errorMessage.set(msg);
+        this.errorMessage.set(err.error?.message || MESSAGES.ORDERS.RECEIVE_ERROR);
       }
     });
   }
 
-  cancel(): void {
+  onCancel(): void {
     this.cancelled.emit();
   }
 }

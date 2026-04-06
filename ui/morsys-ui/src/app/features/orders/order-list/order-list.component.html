@@ -82,7 +82,7 @@
 @if (selectedOrderId()) {
   <app-receive-order-modal 
     [orderId]="selectedOrderId()!"
-    (orderReceived)="onOrderReceived()"
+    (orderReceived)="onOrderReceived($event)"
     (cancelled)="closeModal()">
   </app-receive-order-modal>
 }

@@ -16,10 +16,19 @@ public class ReceiveOrderHandler(MorsysDbContext context)
             throw new InvalidOperationException("Order is not in Created status.");
         }
 
-        var location = await context.Locations.FirstOrDefaultAsync(l => l.Code == request.LocationCode, cancellationToken)
-            ?? throw new KeyNotFoundException("Location not found.");
-
         using var transaction = await context.Database.BeginTransactionAsync(cancellationToken);
+
+        var location = await context.Locations.FirstOrDefaultAsync(l => l.Code == request.LocationCode, cancellationToken);
+        if (location == null)
+        {
+            location = new Location
+            {
+                Id = Guid.NewGuid(),
+                Code = request.LocationCode,
+                Name = $"Nueva Zona - {request.LocationCode}"
+            };
+            context.Locations.Add(location);
+        }
 
         order.Status = OrderStatus.InProgress;
         order.LocationId = location.Id;

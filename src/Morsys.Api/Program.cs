@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Morsys.Api.Features.Orders.ReceiveOrder;
 using Morsys.Api.Features.Orders.GetOrders;
 using Morsys.Api.Features.Orders.CreateOrder;
+using Morsys.Api.Features.Locations.GetLocations;
 using Morsys.Api.Infrastructure.Middleware;
 using Morsys.Api.Infrastructure.Persistence;
 
@@ -18,6 +19,7 @@ builder.Services.AddScoped<ReceiveOrderHandler>();
 builder.Services.AddScoped<Morsys.Api.Features.Orders.GetOrders.GetOrdersHandler>();
 builder.Services.AddScoped<IValidator<CreateOrderRequest>, CreateOrderValidator>();
 builder.Services.AddScoped<CreateOrderHandler>();
+builder.Services.AddScoped<GetLocationsHandler>();
 
 var app = builder.Build();
 
@@ -37,6 +39,7 @@ app.MapGet("/health", () => Results.Ok(new { status = "healthy", timestamp = Dat
 app.MapReceiveOrderEndpoint();
 app.MapGetOrdersEndpoint();
 app.MapCreateOrderEndpoint();
+app.MapGetLocationsEndpoint();
 
 using (var scope = app.Services.CreateScope())
 {

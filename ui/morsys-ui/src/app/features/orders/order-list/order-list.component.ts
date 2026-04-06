@@ -7,6 +7,7 @@ import { LoadingService } from '../../../core/services/loading.service';
 import { NotificationService } from '../../../core/services/notification.service';
 import { LoadingSpinnerComponent } from '../../../shared/components/loading-spinner/loading-spinner.component';
 import { environment } from '../../../../environments/environment';
+import { MESSAGES } from '../../../core/constants/messages';
 
 @Component({
   selector: 'app-order-list',
@@ -34,7 +35,7 @@ export class OrderListComponent implements OnInit {
   loadOrders(): void {
     this.orderService.getOrders().subscribe({
       next: (data) => this.orders.set(data),
-      error: () => this.notificationService.error('Error al cargar las órdenes')
+      error: (err) => this.notificationService.error(err.error?.message || MESSAGES.ORDERS.LOAD_ERROR)
     });
   }
 
@@ -44,11 +45,11 @@ export class OrderListComponent implements OnInit {
     
     this.orderService.createOrder(randomProduct, randomQty).subscribe({
       next: () => {
-        this.notificationService.success(`Nueva orden (${randomProduct}) creada.`);
+        this.notificationService.success(MESSAGES.ORDERS.CREATE_SUCCESS(randomProduct));
         this.loadOrders();
       },
       error: (err) => {
-        this.notificationService.error(err.error?.message || 'Error al crear orden');
+        this.notificationService.error(err.error?.message || MESSAGES.ORDERS.CREATE_ERROR);
       }
     });
   }
@@ -61,9 +62,12 @@ export class OrderListComponent implements OnInit {
     this.selectedOrderId.set(null);
   }
 
-  onOrderReceived(): void {
+  onOrderReceived(locationCode: string): void {
+    const fullOrder = this.orders().find(o => o.id === this.selectedOrderId());
+    const shortId = fullOrder?.orderNumber || this.selectedOrderId()?.substring(0,8) || 'N/A';
+    
     this.closeModal();
-    this.notificationService.success('Orden recibida en inventario correctamente.');
+    this.notificationService.success(MESSAGES.ORDERS.RECEIVE_SUCCESS(shortId, locationCode));
     this.loadOrders(); 
   }
 }

@@ -1,44 +1,47 @@
-<div class="receive-modal">
-  <div class="receive-modal__backdrop" (click)="cancel()"></div>
-  <div class="receive-modal__content">
-    <div class="receive-modal__header">
-      <h2 class="receive-modal__title">Recibir Orden</h2>
-      <button class="receive-modal__close-btn" (click)="cancel()">&times;</button>
+<div class="modal-backdrop" (click)="onCancel()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2 class="modal-title">Recibir Orden</h2>
+      <button class="btn-close" (click)="onCancel()" aria-label="Close">&times;</button>
     </div>
 
-    <div class="receive-modal__body">
-      <p class="receive-modal__description">
-        Escanea o ingresa el código del pasillo/zona donde se almacenará la orden.
-      </p>
+    <form [formGroup]="receiveForm" (ngSubmit)="onSubmit()">
+      <div class="modal-body">
+        
+        <div *ngIf="errorMessage()" class="alert alert-danger">
+          {{ errorMessage() }}
+        </div>
 
-      <div class="receive-modal__form-group">
-        <label for="locationCode" class="receive-modal__label">Código de Localización</label>
-        <input 
-          id="locationCode"
-          type="text" 
-          class="receive-modal__input" 
-          [formControl]="locationCodeControl"
-          placeholder="Ej: A1"
-        />
+        <div class="form-group">
+          <label for="locationCode">Código de Localización <span class="required">*</span></label>
+          <input 
+            type="text" 
+            id="locationCode" 
+            class="form-control" 
+            formControlName="locationCode" 
+            placeholder="Ej: A1, B1..."
+            list="morsys-locations"
+            autocomplete="off"
+            style="text-transform: uppercase;">
+            
+          <datalist id="morsys-locations">
+            <option *ngFor="let loc of knownLocations()" [value]="loc.code">{{ loc.name }}</option>
+          </datalist>
+
+          <p *ngIf="isNewLocation()" class="text-info mt-1 text-sm custom-new-loc-msg" style="color: #6366f1; font-weight: 500; font-size: 0.85rem; margin-top: 6px;">
+            ℹ️ Se creará una nueva ubicación automáticamente
+          </p>
+        </div>
+
       </div>
 
-      <div *ngIf="errorMessage()" class="receive-modal__error">
-        {{ errorMessage() }}
+      <div class="modal-footer">
+        <button type="button" class="btn btn--outline" (click)="onCancel()" [disabled]="isSubmitting()">Cancelar</button>
+        <button type="submit" class="btn btn--primary" [disabled]="receiveForm.invalid || isSubmitting()">
+          <span *ngIf="isSubmitting()">Procesando...</span>
+          <span *ngIf="!isSubmitting()">Confirmar Recepción</span>
+        </button>
       </div>
-    </div>
-
-    <div class="receive-modal__actions">
-      <button class="receive-modal__cancel-btn" (click)="cancel()" [disabled]="isSubmitting()">
-        Cancelar
-      </button>
-      <button 
-        class="receive-modal__confirm-btn" 
-        (click)="confirm()" 
-        [disabled]="locationCodeControl.invalid || isSubmitting()"
-      >
-        <span *ngIf="isSubmitting()" class="receive-modal__spinner"></span>
-        <span *ngIf="!isSubmitting()">Confirmar</span>
-      </button>
-    </div>
+    </form>
   </div>
 </div>
