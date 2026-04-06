@@ -1,0 +1,44 @@
+<div class="receive-modal">
+  <div class="receive-modal__backdrop" (click)="cancel()"></div>
+  <div class="receive-modal__content">
+    <div class="receive-modal__header">
+      <h2 class="receive-modal__title">Recibir Orden</h2>
+      <button class="receive-modal__close-btn" (click)="cancel()">&times;</button>
+    </div>
+
+    <div class="receive-modal__body">
+      <p class="receive-modal__description">
+        Escanea o ingresa el código del pasillo/zona donde se almacenará la orden.
+      </p>
+
+      <div class="receive-modal__form-group">
+        <label for="locationCode" class="receive-modal__label">Código de Localización</label>
+        <input 
+          id="locationCode"
+          type="text" 
+          class="receive-modal__input" 
+          [formControl]="locationCodeControl"
+          placeholder="Ej: A1"
+        />
+      </div>
+
+      <div *ngIf="errorMessage()" class="receive-modal__error">
+        {{ errorMessage() }}
+      </div>
+    </div>
+
+    <div class="receive-modal__actions">
+      <button class="receive-modal__cancel-btn" (click)="cancel()" [disabled]="isSubmitting()">
+        Cancelar
+      </button>
+      <button 
+        class="receive-modal__confirm-btn" 
+        (click)="confirm()" 
+        [disabled]="locationCodeControl.invalid || isSubmitting()"
+      >
+        <span *ngIf="isSubmitting()" class="receive-modal__spinner"></span>
+        <span *ngIf="!isSubmitting()">Confirmar</span>
+      </button>
+    </div>
+  </div>
+</div>
