@@ -1,46 +1,79 @@
-import { Component, OnInit, signal, inject } from '@angular/core';
+import { Component, OnInit, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { OrderService } from '../../../core/services/order.service';
 import { Order, OrderStatus } from '../../../core/models/order.model';
 import { ReceiveOrderModalComponent } from '../receive-order-modal/receive-order-modal.component';
 import { LoadingService } from '../../../core/services/loading.service';
 import { NotificationService } from '../../../core/services/notification.service';
-import { LoadingSpinnerComponent } from '../../../shared/components/loading-spinner/loading-spinner.component';
+import { TranslateModule } from '@ngx-translate/core';
 import { environment } from '../../../../environments/environment';
 import { MESSAGES } from '../../../core/constants/messages';
 
 @Component({
   selector: 'app-order-list',
   standalone: true,
-  imports: [CommonModule, ReceiveOrderModalComponent, LoadingSpinnerComponent],
+  imports: [CommonModule, ReceiveOrderModalComponent, TranslateModule],
   templateUrl: './order-list.component.html',
   styleUrls: ['./order-list.component.scss']
 })
 export class OrderListComponent implements OnInit {
   orders = signal<Order[]>([]);
-  orderStatusEnum = OrderStatus;
-  
-  showDevGenerator = environment.enableDevDataGenerators;
+  totalOrders = signal<number>(0);
+  skip = signal<number>(0);
+  take = signal<number>(5); // default pagesize
+  environment = environment;
   
   selectedOrderId = signal<string | null>(null);
 
-  loadingService = inject(LoadingService);
-  private notificationService = inject(NotificationService);
-  private orderService = inject(OrderService);
+  // Pagination computations
+  currentPage = computed(() => Math.floor(this.skip() / this.take()) + 1);
+  totalPages = computed(() => Math.ceil(this.totalOrders() / this.take()));
+  hasNextPage = computed(() => this.skip() + this.take() < this.totalOrders());
+  hasPrevPage = computed(() => this.skip() > 0);
+
+  constructor(
+    private orderService: OrderService,
+    public loadingService: LoadingService,
+    private notificationService: NotificationService
+  ) {}
 
   ngOnInit(): void {
     this.loadOrders();
   }
 
   loadOrders(): void {
-    this.orderService.getOrders().subscribe({
-      next: (data) => this.orders.set(data),
+    this.orderService.getOrders(this.skip(), this.take()).subscribe({
+      next: (res: any) => {
+        this.orders.set(res.data);
+        this.totalOrders.set(res.total);
+      },
       error: (err) => this.notificationService.error(err.error?.code || err.error?.message || MESSAGES.ORDERS.LOAD_ERROR)
     });
   }
 
+  nextPage(): void {
+    if (this.hasNextPage()) {
+      this.skip.update(s => s + this.take());
+      this.loadOrders();
+    }
+  }
+
+  prevPage(): void {
+    if (this.hasPrevPage()) {
+      this.skip.update(s => Math.max(0, s - this.take()));
+      this.loadOrders();
+    }
+  }
+
+  changePageSize(event: Event): void {
+    const size = parseInt((event.target as HTMLSelectElement).value, 10);
+    this.take.set(size);
+    this.skip.set(0);
+    this.loadOrders();
+  }
+
   createRandomOrder(): void {
-    const randomProduct = ['Motor V8', 'Filtro Aire', 'Bujías Set', 'Eje Transmisión', 'Pastillas Freno'][Math.floor(Math.random() * 5)];
+    const randomProduct = ['Filtro Aire', 'Bujías Set', 'Pastillas Freno', 'Aceite Motor', 'Motor V8', 'Eje Transmisión'][Math.floor(Math.random() * 6)];
     const randomQty = Math.floor(Math.random() * 50) + 1;
     
     this.orderService.createOrder(randomProduct, randomQty).subscribe({

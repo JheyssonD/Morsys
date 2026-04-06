@@ -1,6 +1,7 @@
 import { Component, EventEmitter, inject, Input, OnInit, Output, signal, computed } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { TranslateModule } from '@ngx-translate/core';
 import { OrderService } from '../../../core/services/order.service';
 import { LocationService, Location } from '../../../core/services/location.service';
 import { MESSAGES } from '../../../core/constants/messages';
@@ -8,7 +9,7 @@ import { MESSAGES } from '../../../core/constants/messages';
 @Component({
   selector: 'app-receive-order-modal',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, TranslateModule],
   templateUrl: './receive-order-modal.component.html',
   styleUrls: ['./receive-order-modal.component.scss']
 })

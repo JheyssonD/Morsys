@@ -6,7 +6,7 @@
   "APP": {
     "HEADER_TITLE": "MORSYS",
     "HEADER_SUBTITLE": "Sistema de Recepción de Órdenes",
-    "NEW_ORDER": "+ Nueva Orden",
+    "NEW_ORDER": "Nueva Orden",
     "TABLE_ORDERS": "Órdenes Activas",
     "DEV_TOOLS": "Herramientas de Desarrollo",
     "DEV_GENERATE": "Generar Orden Aleatoria",

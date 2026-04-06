@@ -6,7 +6,7 @@
   "APP": {
     "HEADER_TITLE": "MORSYS",
     "HEADER_SUBTITLE": "Order Receiving System",
-    "NEW_ORDER": "+ New Order",
+    "NEW_ORDER": "New Order",
     "TABLE_ORDERS": "Active Orders",
     "DEV_TOOLS": "Developer Tools",
     "DEV_GENERATE": "Generate Random Order",
@@ -16,7 +16,7 @@
     "TITLE": "Receive Order",
     "LOCATION_CODE": "Location Code",
     "PLACEHOLDER": "Ex: A1, B1...",
-    "NEW_LOCATION_WARNING": "ℹ️ A new location will be created automatically",
+    "NEW_LOCATION_WARNING": "¡A new location will be created automatically!",
     "CANCEL": "Cancel",
     "CONFIRM": "Confirm Reception",
     "PROCESSING": "Processing...",

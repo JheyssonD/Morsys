@@ -1,81 +1,112 @@
-<div class="order-list">
-  <div class="order-list__header">
-    <div class="order-list__title-group">
-      <h1 class="order-list__title">Órdenes Activas</h1>
-      <app-loading-spinner *ngIf="loadingService.isLoading()"></app-loading-spinner>
-    </div>
-    <button class="btn btn--primary" (click)="createRandomOrder()" [disabled]="loadingService.isLoading()">
-      + Nueva Orden
+<div class="mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+  <h2 class="text-2xl font-black text-gray-800">{{ 'APP.TABLE_ORDERS' | translate }}</h2>
+  <!-- No we don't open Receive modal for new order, New order is random API generation in MVP -->
+  <button class="btn btn--primary" (click)="createRandomOrder()">{{ 'APP.NEW_ORDER' | translate }}</button>
+</div>
+
+<!-- Developer Tools Toggle -->
+@if (!environment.production) {
+  <div class="mb-6 p-4 bg-orange-50 border border-orange-200 rounded-lg shadow-sm">
+    <h3 class="text-xs font-bold text-orange-800 uppercase tracking-wider mb-2">🛠️ {{ 'APP.DEV_TOOLS' | translate }}</h3>
+    <button class="px-3 py-1.5 text-sm bg-orange-100 text-orange-900 border border-orange-300 rounded font-medium hover:bg-orange-200 transition-colors" (click)="createRandomOrder()">
+      ⚡ {{ 'APP.DEV_GENERATE' | translate }}
     </button>
   </div>
+}
 
-  <div class="table-container" [class.is-loading]="loadingService.isLoading()">
-    <table class="morsys-table">
-      <thead>
+<div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden relative">
+  <!-- Loading overlay specific to table -->
+  <div *ngIf="loadingService.isLoading()" class="absolute inset-0 bg-white/70 z-10 flex items-center justify-center">
+    <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-morsys-red"></div>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="w-full text-left text-sm text-gray-700">
+      <thead class="bg-gray-50 border-b border-gray-200 text-gray-600 font-semibold uppercase text-xs">
         <tr>
-          <th>Nro Orden</th>
-          <th>Producto / Cantidad</th>
-          <th>Estado</th>
-          <th>Creado</th>
-          <th>Acciones</th>
+          <th class="px-6 py-4 whitespace-nowrap">Nro Orden</th>
+          <th class="px-6 py-4 whitespace-nowrap">Producto / Cantidad</th>
+          <th class="px-6 py-4 whitespace-nowrap">Estado</th>
+          <th class="px-6 py-4 whitespace-nowrap">Creado</th>
+          <th class="px-6 py-4 whitespace-nowrap">Acciones</th>
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let order of orders()">
-          <td>
-            <span class="text-muted">{{ order.orderNumber || (order.id | slice:0:8) }}</span>
-          </td>
-          <td>
-            <strong>{{ order.productName || 'Producto N/A' }}</strong> 
-            <span class="text-muted text-sm ml-1" *ngIf="order.quantity">(x{{ order.quantity }})</span>
-          </td>
-          <td>
-            <span class="badge" [ngClass]="{
-              'badge--created': order.status === orderStatusEnum.Created,
-              'badge--inprogress': order.status === orderStatusEnum.InProgress,
-              'badge--completed': order.status === orderStatusEnum.Completed
-            }">
-              {{ order.status }}
-            </span>
-          </td>
-          <td>{{ order.createdAt | date:'short' }}</td>
-          <td>
-            <button class="btn btn--primary btn--sm" 
-                    [disabled]="order.status !== orderStatusEnum.Created"
-                    (click)="openReceiveModal(order.id)">
-              Recibir
-            </button>
-          </td>
-        </tr>
-        
-        <!-- Empty State -->
-        <tr *ngIf="orders().length === 0 && !loadingService.isLoading()">
-          <td colspan="5" class="empty-state">
-            <div class="empty-state__icon">📦</div>
-            <h3>No hay órdenes disponibles.</h3>
-            <p class="text-muted">Crea tu primera orden para iniciar el flujo de recepción en la celda de ingreso MORSYS.</p>
-            <br>
-            <button class="btn btn--primary" (click)="createRandomOrder()">Generar Orden en API</button>
-          </td>
-        </tr>
+        @for (order of orders(); track order.id) {
+          <tr class="border-b border-gray-100 last:border-0 hover:bg-gray-50/80 transition-colors" [class.opacity-50]="loadingService.isLoading()">
+            <td class="px-6 py-4 font-medium text-gray-900">{{ order.orderNumber }}</td>
+            <td class="px-6 py-4">
+              <span class="font-bold">{{ order.productName }}</span>
+              <span class="text-gray-500 ml-1">(x{{ order.quantity }})</span>
+            </td>
+            <td class="px-6 py-4">
+              <span class="px-3 py-1 rounded-full text-xs font-bold"
+                    [class.bg-gray-200]="order.status === 'Created'"
+                    [class.text-gray-700]="order.status === 'Created'"
+                    [class.bg-blue-100]="order.status !== 'Created'"
+                    [class.text-blue-800]="order.status !== 'Created'">
+                {{ order.status | uppercase }}
+              </span>
+            </td>
+            <td class="px-6 py-4 text-gray-500">{{ order.createdAt | date:'short' }}</td>
+            <td class="px-6 py-4">
+              @if (order.status === 'Created') {
+                <button class="btn btn--primary text-xs !py-1 !px-3 shadow-sm" (click)="openReceiveModal(order.id)">
+                  {{ 'RECEIVE.TITLE' | translate }}
+                </button>
+              } @else {
+                <span class="px-3 py-1 bg-gray-100 text-gray-400 rounded text-xs font-semibold cursor-not-allowed border border-gray-200">
+                  Completada
+                </span>
+              }
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="5" class="px-6 py-12 text-center text-gray-500">
+              <div class="flex flex-col items-center justify-center">
+                <span class="text-4xl mb-3 opacity-50">📦</span>
+                <p>{{ 'APP.NO_ORDERS' | translate }}</p>
+                <div class="mt-4">
+                  <button class="btn btn--outline" (click)="createRandomOrder()">Generar Random</button>
+                </div>
+              </div>
+            </td>
+          </tr>
+        }
       </tbody>
     </table>
   </div>
-
-  <!-- Developer Tools Panel -->
-  <div class="dev-tools-panel" *ngIf="showDevGenerator">
-    <div class="dev-tools-panel__header">
-      <span class="icon">🛠️</span>
-      <h4>Herramientas de Desarrollo (MORSYS API)</h4>
+  
+  <!-- Pagination Footer -->
+  <div class="bg-gray-50 px-4 sm:px-6 py-4 border-t border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <div class="flex items-center gap-2 text-sm text-gray-600 w-full sm:w-auto justify-center sm:justify-start">
+      <span>Mostrar:</span>
+      <select class="border border-gray-300 rounded px-2 py-1 bg-white focus:outline-none focus:border-morsys-red focus:ring-1 focus:ring-morsys-red cursor-pointer"
+              (change)="changePageSize($event)" [value]="take()">
+        <option value="5">5</option>
+        <option value="10">10</option>
+        <option value="20">20</option>
+        <option value="50">50</option>
+        <option value="100">100</option>
+      </select>
+      <span class="ml-2 hidden sm:inline">Mostrando {{ orders().length }} de {{ totalOrders() }}</span>
     </div>
-    <div class="dev-tools-panel__actions">
-      <button class="btn btn--primary" (click)="createRandomOrder()" [disabled]="loadingService.isLoading()">
-        Generar Orden Aleatoria Rápida
+    
+    <div class="flex items-center gap-2">
+      <button class="px-3 py-1.5 border border-gray-300 bg-white rounded text-sm font-medium transition-colors hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-white"
+              [disabled]="!hasPrevPage()" (click)="prevPage()">
+        &laquo;
       </button>
-      <span class="text-sm text-muted">Añade datos mockeados para probar los flujos. Desactivable en enviroment.ts</span>
+      <div class="px-3 py-1.5 text-sm font-medium text-gray-700 select-none text-center min-w-[100px]">
+        Pág. {{ currentPage() }} de {{ totalPages() || 1 }}
+      </div>
+      <button class="px-3 py-1.5 border border-gray-300 bg-white rounded text-sm font-medium transition-colors hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-white"
+              [disabled]="!hasNextPage()" (click)="nextPage()">
+        &raquo;
+      </button>
     </div>
   </div>
-
 </div>
 
 <!-- Modal Overlay Condition -->

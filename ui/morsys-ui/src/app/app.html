@@ -1,20 +1,29 @@
-<header class="app-header">
-  <div class="app-header__logo">
-    <div class="logo">
-      <span class="logo__icon">🏭</span>
-      <div>
-        <h1 class="logo__title">MORSYS</h1>
-        <span class="logo__subtitle">Sistema de Recepción de Órdenes</span>
-      </div>
+<header class="sticky top-0 z-50 h-16 bg-aquamarine border-b-4 border-morsys-red flex items-center justify-between px-6 shadow-sm">
+  <!-- Right: Logo & Catchphrase -->
+  <div class="flex items-center gap-3">
+    <span class="text-3xl">🏭</span>
+    <div class="flex items-baseline gap-2">
+      <h1 class="text-2xl font-black text-gray-900 tracking-tight">{{ 'APP.HEADER_TITLE' | translate }}</h1>
+      <span class="text-sm font-medium pr-2 border-r border-gray-400 hidden sm:block text-gray-700">
+        {{ 'APP.HEADER_SUBTITLE' | translate }}
+      </span>
     </div>
   </div>
-  <div class="language-picker" style="display: flex; gap: 8px;">
-    <button class="btn" [class.btn--primary]="currentLang() === 'es'" [class.btn--outline]="currentLang() !== 'es'" (click)="setLanguage('es')">ES</button>
-    <button class="btn" [class.btn--primary]="currentLang() === 'en'" [class.btn--outline]="currentLang() !== 'en'" (click)="setLanguage('en')">EN</button>
+
+  <!-- Left: Language Picker -->
+  <div class="flex gap-2">
+    <button class="px-3 py-1 text-sm rounded font-bold transition-colors"
+            [class.bg-morsys-red]="currentLang() === 'es'" [class.text-white]="currentLang() === 'es'"
+            [class.bg-white]="currentLang() !== 'es'" [class.text-gray-600]="currentLang() !== 'es'"
+            (click)="setLanguage('es')">ES</button>
+    <button class="px-3 py-1 text-sm rounded font-bold transition-colors"
+            [class.bg-morsys-red]="currentLang() === 'en'" [class.text-white]="currentLang() === 'en'"
+            [class.bg-white]="currentLang() !== 'en'" [class.text-gray-600]="currentLang() !== 'en'"
+            (click)="setLanguage('en')">EN</button>
   </div>
 </header>
 
-<main class="app-main">
+<main class="max-w-7xl mx-auto p-6 md:p-8">
   <router-outlet></router-outlet>
   <app-toast></app-toast>
 </main>
