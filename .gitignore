@@ -1,2 +1,8 @@
 src/Morsys.Api/obj/**
 src/Morsys.Api/bin/**
+tests/Morsys.Tests.Integration/obj/**
+tests/Morsys.Tests.Integration/bin/**
+tests/Morsys.Tests.Unit/obj/**
+tests/Morsys.Tests.Unit/bin/**
+ui/morsys-ui/node_modules/**
+ui/morsys-ui/dist/**

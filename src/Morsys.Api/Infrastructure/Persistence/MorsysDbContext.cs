@@ -11,12 +11,27 @@ public class MorsysDbContext(DbContextOptions<MorsysDbContext> options) : DbCont
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.Entity<Location>(entity =>
+        {
+            entity.HasKey(l => l.Id);
+            entity.Property(l => l.Name).IsRequired().HasMaxLength(100);
+            entity.Property(l => l.Code).IsRequired().HasMaxLength(20);
+            entity.HasIndex(l => l.Code).IsUnique();
+
+            entity.HasData(
+                new Location { Id = Guid.Parse("00000000-0000-0000-0000-000000000001"), Code = "A1", Name = "Dock A - Bay 1" },
+                new Location { Id = Guid.Parse("00000000-0000-0000-0000-000000000002"), Code = "A2", Name = "Dock A - Bay 2" },
+                new Location { Id = Guid.Parse("00000000-0000-0000-0000-000000000003"), Code = "B1", Name = "Dock B - Bay 1" },
+                new Location { Id = Guid.Parse("00000000-0000-0000-0000-000000000004"), Code = "B2", Name = "Dock B - Bay 2" }
+            );
+        });
+
         modelBuilder.Entity<Order>(entity =>
         {
             entity.HasKey(o => o.Id);
             entity.Property(o => o.OrderNumber).IsRequired().HasMaxLength(50);
             entity.Property(o => o.ProductName).IsRequired().HasMaxLength(200);
-            entity.Property(o => o.Status).HasConversion<string>();
+            entity.Property(o => o.Status).HasConversion<string>().HasMaxLength(20);
             entity.HasOne(o => o.Location)
                   .WithMany(l => l.Orders)
                   .HasForeignKey(o => o.LocationId)
@@ -27,20 +42,13 @@ public class MorsysDbContext(DbContextOptions<MorsysDbContext> options) : DbCont
                   .OnDelete(DeleteBehavior.Cascade);
         });
 
-        modelBuilder.Entity<Location>(entity =>
-        {
-            entity.HasKey(l => l.Id);
-            entity.Property(l => l.Name).IsRequired().HasMaxLength(100);
-            entity.Property(l => l.Code).IsRequired().HasMaxLength(20);
-            entity.HasIndex(l => l.Code).IsUnique();
-        });
-
         modelBuilder.Entity<OrderEvent>(entity =>
         {
             entity.HasKey(e => e.Id);
             entity.Property(e => e.EventType).IsRequired().HasMaxLength(100);
             entity.Property(e => e.Description).IsRequired().HasMaxLength(500);
-            // Append-only: no updates allowed at the DB level via owned navigation
+
+            entity.HasIndex(e => e.OrderId).HasDatabaseName("IX_OrderEvents_OrderId");
         });
     }
 }

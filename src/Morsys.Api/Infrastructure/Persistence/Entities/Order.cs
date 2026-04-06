@@ -4,7 +4,7 @@ public class Order
 {
     public Guid Id { get; init; } = Guid.NewGuid();
     public required string OrderNumber { get; set; }
-    public OrderStatus Status { get; set; } = OrderStatus.Pending;
+    public OrderStatus Status { get; set; } = OrderStatus.Created;
     public required string ProductName { get; set; }
     public int Quantity { get; set; }
 

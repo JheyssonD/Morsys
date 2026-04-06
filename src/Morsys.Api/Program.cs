@@ -25,3 +25,5 @@ app.MapGet("/health", () => Results.Ok(new { status = "healthy", timestamp = Dat
    .WithTags("Health");
 
 app.Run();
+
+public partial class Program { }
