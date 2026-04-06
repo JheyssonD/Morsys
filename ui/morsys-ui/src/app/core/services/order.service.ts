@@ -29,6 +29,10 @@ export class OrderService {
     return this.http.get<OrderHistoryResponse>(`${this.apiUrl}/${id}/history`);
   }
 
+  finalizeOrder(id: string): Observable<void> {
+    return this.http.post<void>(`${this.apiUrl}/${id}/finalize`, {});
+  }
+
   createOrder(request: Partial<Order>): Observable<{ id: string }> {
     return this.http.post<{ id: string }>(this.apiUrl, request);
   }

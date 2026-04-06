@@ -1,0 +1,17 @@
+﻿  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Morsys.Api -> D:\Repositories\Morsys\src\Morsys.Api\bin\Debug\net10.0\Morsys.Api.dll
+  Morsys.Tests.Integration -> D:\Repositories\Morsys\tests\Morsys.Tests.Integration\bin\Debug\net10.0\Morsys.Tests.Integration.dll
+Test run for D:\Repositories\Morsys\tests\Morsys.Tests.Integration\bin\Debug\net10.0\Morsys.Tests.Integration.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.1 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+  Failed Morsys.Tests.Integration.Features.Orders.WorkflowTests.CompleteWorkflow_FromCreatedToCompleted_ShouldYieldFullAuditAndCorrectState [3 s]
+  Error Message:
+   {"code":"INTERNAL_ERROR","message":"An unexpected error occurred.","details":[]}
+  Stack Trace:
+     at Morsys.Tests.Integration.Features.Orders.WorkflowTests.CompleteWorkflow_FromCreatedToCompleted_ShouldYieldFullAuditAndCorrectState() in D:\Repositories\Morsys\tests\Morsys.Tests.Integration\Features\Orders\WorkflowTests.cs:line 60
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:     1, Passed:     0, Skipped:     0, Total:     1, Duration: 3 s - Morsys.Tests.Integration.dll (net10.0)

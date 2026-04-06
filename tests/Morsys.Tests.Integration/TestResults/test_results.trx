@@ -1,140 +1,189 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<TestRun id="98e284b5-32de-46d2-8b26-c33c858d50a6" name="ART@DESKTOP-E6HRFV7 2026-04-06 12:17:50" runUser="DESKTOP-E6HRFV7\ART" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
-  <Times creation="2026-04-06T12:17:50.9080131-04:00" queuing="2026-04-06T12:17:50.9080137-04:00" start="2026-04-06T12:17:48.1929038-04:00" finish="2026-04-06T12:18:50.7332202-04:00" />
-  <TestSettings name="default" id="46931646-e24f-4eea-8266-e7e332ae8db0">
-    <Deployment runDeploymentRoot="ART_DESKTOP-E6HRFV7_2026-04-06_12_17_50" />
+<TestRun id="5634f041-88fc-43f9-9b8b-47a4efb668e2" name="ART@DESKTOP-E6HRFV7 2026-04-06 17:09:35" runUser="DESKTOP-E6HRFV7\ART" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-04-06T17:09:35.6056344-04:00" queuing="2026-04-06T17:09:35.6056354-04:00" start="2026-04-06T17:09:33.6253760-04:00" finish="2026-04-06T17:09:35.6172088-04:00" />
+  <TestSettings name="default" id="edcc71db-9a8c-44e9-abce-a21d28db3d1d">
+    <Deployment runDeploymentRoot="ART_DESKTOP-E6HRFV7_2026-04-06_17_09_35" />
   </TestSettings>
   <Results>
-    <UnitTestResult executionId="7f851375-2f36-41dc-b802-28d39cb8160e" testId="95282b71-8f1f-6f35-86b6-099a9de530ca" testName="Morsys.Tests.Integration.UnitTest1.Test1" computerName="DESKTOP-E6HRFV7" duration="00:00:00.0031172" startTime="2026-04-06T12:17:49.5893181-04:00" endTime="2026-04-06T12:17:49.5992283-04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7f851375-2f36-41dc-b802-28d39cb8160e" />
-    <UnitTestResult executionId="c58b7d2d-57a4-4e3e-a880-6eba2157497e" testId="c6475c3b-b1b8-a47f-fa5e-28f778ba8864" testName="Morsys.Tests.Integration.Features.Orders.ReceiveOrderTests.ReceiveOrder_WhenOrderExists_ShouldReturnOkAndChangeStatus" computerName="DESKTOP-E6HRFV7" duration="00:00:00.0010000" startTime="2026-04-06T12:17:49.5873558-04:00" endTime="2026-04-06T12:18:50.6544752-04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c58b7d2d-57a4-4e3e-a880-6eba2157497e">
+    <UnitTestResult executionId="491c5ccb-2a02-47b5-8120-528222436707" testId="86a5252a-5442-b16e-68b1-4ed6f71fbd84" testName="Morsys.Tests.Integration.Features.Orders.WorkflowTests.CompleteWorkflow_FromCreatedToCompleted_ShouldYieldFullAuditAndCorrectState" computerName="DESKTOP-E6HRFV7" duration="00:00:01.4362981" startTime="2026-04-06T17:09:34.0463723-04:00" endTime="2026-04-06T17:09:35.5011595-04:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="491c5ccb-2a02-47b5-8120-528222436707">
       <Output>
         <ErrorInfo>
-          <Message>Microsoft.Data.SqlClient.SqlException : Login failed for user '730768cba0f3\Guest'.</Message>
-          <StackTrace>   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)&#xD;
-   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean&amp; dataReady)&#xD;
-   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.CompleteLogin(Boolean enlistOK)&#xD;
-   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.LoginNoFailover(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString connectionOptions, SqlCredential credential, TimeoutTimer timeout)&#xD;
-   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.OpenLoginEnlist(TimeoutTimer timeout, SqlConnectionString connectionOptions, SqlCredential credential, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance)&#xD;
-   at Microsoft.Data.SqlClient.SqlInternalConnectionTds..ctor(DbConnectionPoolIdentity identity, SqlConnectionString connectionOptions, SqlCredential credential, Object providerInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString userConnectionOptions, SessionData reconnectSessionData, Boolean applyTransientFaultHandling, String accessToken, IDbConnectionPool pool, Func`3 accessTokenCallback)&#xD;
-   at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.CreateObject(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)&#xD;
-   at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.TryGetConnection(DbConnection owningObject, UInt32 waitForMultipleObjectsTimeout, Boolean allowCreate, Boolean onlyOneCheckConnection, DbConnectionOptions userOptions, DbConnectionInternal&amp; connection)&#xD;
-   at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.TryGetConnection(DbConnection owningObject, TaskCompletionSource`1 taskCompletionSource, DbConnectionOptions userOptions, DbConnectionInternal&amp; connection)&#xD;
-   at Microsoft.Data.ProviderBase.DbConnectionFactory.TryGetConnection(DbConnection owningConnection, TaskCompletionSource`1 retry, DbConnectionOptions userOptions, DbConnectionInternal oldConnection, DbConnectionInternal&amp; connection)&#xD;
-   at Microsoft.Data.ProviderBase.DbConnectionInternal.TryOpenConnectionInternal(DbConnection outerConnection, DbConnectionFactory connectionFactory, TaskCompletionSource`1 retry, DbConnectionOptions userOptions)&#xD;
-   at Microsoft.Data.SqlClient.SqlConnection.TryOpen(TaskCompletionSource`1 retry, SqlConnectionOverrides overrides)&#xD;
-   at Microsoft.Data.SqlClient.SqlConnection.Open(SqlConnectionOverrides overrides)&#xD;
-   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternal(Boolean errorsExpected)&#xD;
-   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.Open(Boolean errorsExpected)&#xD;
-   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerDatabaseCreator.&lt;&gt;c__DisplayClass18_0.&lt;Exists&gt;b__0(DateTime giveUp)&#xD;
-   at Microsoft.EntityFrameworkCore.ExecutionStrategyExtensions.&lt;&gt;c__DisplayClass12_0`2.&lt;Execute&gt;b__0(DbContext _, TState s)&#xD;
-   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.Execute[TState,TResult](TState state, Func`3 operation, Func`3 verifySucceeded)&#xD;
-   at Microsoft.EntityFrameworkCore.ExecutionStrategyExtensions.Execute[TState,TResult](IExecutionStrategy strategy, TState state, Func`2 operation, Func`2 verifySucceeded)&#xD;
-   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerDatabaseCreator.Exists(Boolean retryOnNotExists)&#xD;
-   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerDatabaseCreator.Exists()&#xD;
-   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabaseCreator.EnsureCreated()&#xD;
-   at Microsoft.EntityFrameworkCore.Infrastructure.DatabaseFacade.EnsureCreated()&#xD;
-   at Morsys.Tests.Integration.MorsysApiFactory.&lt;&gt;c.&lt;ConfigureWebHost&gt;b__0_0(IServiceCollection services) in D:\Repositories\Morsys\tests\Morsys.Tests.Integration\MorsysApiFactory.cs:line 32&#xD;
-   at Microsoft.Extensions.Hosting.HostApplicationBuilder.HostBuilderAdapter.ApplyChanges()&#xD;
-   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()&#xD;
-   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()&#xD;
-   at Program.&lt;Main&gt;$(String[] args) in D:\Repositories\Morsys\src\Morsys.Api\Program.cs:line 17&#xD;
-   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
-   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)&#xD;
---- End of stack trace from previous location ---&#xD;
-   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.CreateHost()&#xD;
-   at Microsoft.Extensions.Hosting.HostFactoryResolver.&lt;&gt;c__DisplayClass10_0.&lt;ResolveHostFactory&gt;b__0(String[] args)&#xD;
-   at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.Build()&#xD;
-   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)&#xD;
-   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)&#xD;
-   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()&#xD;
-   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateDefaultClient(DelegatingHandler[] handlers)&#xD;
-   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateDefaultClient(Uri baseAddress, DelegatingHandler[] handlers)&#xD;
-   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateClient(WebApplicationFactoryClientOptions options)&#xD;
-   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateClient()&#xD;
-   at Morsys.Tests.Integration.Features.Orders.ReceiveOrderTests..ctor(MorsysApiFactory factory) in D:\Repositories\Morsys\tests\Morsys.Tests.Integration\Features\Orders\ReceiveOrderTests.cs:line 17&#xD;
-   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)&#xD;
-   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)</StackTrace>
+          <Message>Assert.Equal() Failure: Values differ&#xD;
+Expected: OK&#xD;
+Actual:   InternalServerError</Message>
+          <StackTrace>   at Morsys.Tests.Integration.Features.Orders.WorkflowTests.CompleteWorkflow_FromCreatedToCompleted_ShouldYieldFullAuditAndCorrectState() in D:\Repositories\Morsys\tests\Morsys.Tests.Integration\Features\Orders\WorkflowTests.cs:line 63&#xD;
+--- End of stack trace from previous location ---</StackTrace>
         </ErrorInfo>
       </Output>
     </UnitTestResult>
   </Results>
   <TestDefinitions>
-    <UnitTest name="Morsys.Tests.Integration.Features.Orders.ReceiveOrderTests.ReceiveOrder_WhenOrderExists_ShouldReturnOkAndChangeStatus" storage="d:\repositories\morsys\tests\morsys.tests.integration\bin\debug\net10.0\morsys.tests.integration.dll" id="c6475c3b-b1b8-a47f-fa5e-28f778ba8864">
-      <Execution id="c58b7d2d-57a4-4e3e-a880-6eba2157497e" />
-      <TestMethod codeBase="D:\Repositories\Morsys\tests\Morsys.Tests.Integration\bin\Debug\net10.0\Morsys.Tests.Integration.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Morsys.Tests.Integration.Features.Orders.ReceiveOrderTests" name="ReceiveOrder_WhenOrderExists_ShouldReturnOkAndChangeStatus" />
-    </UnitTest>
-    <UnitTest name="Morsys.Tests.Integration.UnitTest1.Test1" storage="d:\repositories\morsys\tests\morsys.tests.integration\bin\debug\net10.0\morsys.tests.integration.dll" id="95282b71-8f1f-6f35-86b6-099a9de530ca">
-      <Execution id="7f851375-2f36-41dc-b802-28d39cb8160e" />
-      <TestMethod codeBase="D:\Repositories\Morsys\tests\Morsys.Tests.Integration\bin\Debug\net10.0\Morsys.Tests.Integration.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Morsys.Tests.Integration.UnitTest1" name="Test1" />
+    <UnitTest name="Morsys.Tests.Integration.Features.Orders.WorkflowTests.CompleteWorkflow_FromCreatedToCompleted_ShouldYieldFullAuditAndCorrectState" storage="d:\repositories\morsys\tests\morsys.tests.integration\bin\debug\net10.0\morsys.tests.integration.dll" id="86a5252a-5442-b16e-68b1-4ed6f71fbd84">
+      <Execution id="491c5ccb-2a02-47b5-8120-528222436707" />
+      <TestMethod codeBase="D:\Repositories\Morsys\tests\Morsys.Tests.Integration\bin\Debug\net10.0\Morsys.Tests.Integration.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Morsys.Tests.Integration.Features.Orders.WorkflowTests" name="CompleteWorkflow_FromCreatedToCompleted_ShouldYieldFullAuditAndCorrectState" />
     </UnitTest>
   </TestDefinitions>
   <TestEntries>
-    <TestEntry testId="95282b71-8f1f-6f35-86b6-099a9de530ca" executionId="7f851375-2f36-41dc-b802-28d39cb8160e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
-    <TestEntry testId="c6475c3b-b1b8-a47f-fa5e-28f778ba8864" executionId="c58b7d2d-57a4-4e3e-a880-6eba2157497e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="86a5252a-5442-b16e-68b1-4ed6f71fbd84" executionId="491c5ccb-2a02-47b5-8120-528222436707" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
   </TestEntries>
   <TestLists>
     <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
     <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
   </TestLists>
   <ResultSummary outcome="Failed">
-    <Counters total="2" executed="2" passed="1" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Counters total="1" executed="1" passed="0" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
     <Output>
       <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.3)&#xD;
-[xUnit.net 00:00:00.10]   Discovering: Morsys.Tests.Integration&#xD;
-[xUnit.net 00:00:00.15]   Discovered:  Morsys.Tests.Integration&#xD;
-[xUnit.net 00:00:00.17]   Starting:    Morsys.Tests.Integration&#xD;
-[xUnit.net 00:01:01.27]       Microsoft.Data.SqlClient.SqlException : Login failed for user '730768cba0f3\Guest'.&#xD;
-[xUnit.net 00:01:01.27]       Stack Trace:&#xD;
-[xUnit.net 00:01:01.27]            at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)&#xD;
-[xUnit.net 00:01:01.27]            at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean&amp; dataReady)&#xD;
-[xUnit.net 00:01:01.27]            at Microsoft.Data.SqlClient.SqlInternalConnectionTds.CompleteLogin(Boolean enlistOK)&#xD;
-[xUnit.net 00:01:01.27]            at Microsoft.Data.SqlClient.SqlInternalConnectionTds.LoginNoFailover(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString connectionOptions, SqlCredential credential, TimeoutTimer timeout)&#xD;
-[xUnit.net 00:01:01.27]            at Microsoft.Data.SqlClient.SqlInternalConnectionTds.OpenLoginEnlist(TimeoutTimer timeout, SqlConnectionString connectionOptions, SqlCredential credential, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance)&#xD;
-[xUnit.net 00:01:01.27]            at Microsoft.Data.SqlClient.SqlInternalConnectionTds..ctor(DbConnectionPoolIdentity identity, SqlConnectionString connectionOptions, SqlCredential credential, Object providerInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString userConnectionOptions, SessionData reconnectSessionData, Boolean applyTransientFaultHandling, String accessToken, IDbConnectionPool pool, Func`3 accessTokenCallback)&#xD;
-[xUnit.net 00:01:01.27]            at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.CreateObject(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)&#xD;
-[xUnit.net 00:01:01.27]            at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.TryGetConnection(DbConnection owningObject, UInt32 waitForMultipleObjectsTimeout, Boolean allowCreate, Boolean onlyOneCheckConnection, DbConnectionOptions userOptions, DbConnectionInternal&amp; connection)&#xD;
-[xUnit.net 00:01:01.27]            at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.TryGetConnection(DbConnection owningObject, TaskCompletionSource`1 taskCompletionSource, DbConnectionOptions userOptions, DbConnectionInternal&amp; connection)&#xD;
-[xUnit.net 00:01:01.27]            at Microsoft.Data.ProviderBase.DbConnectionFactory.TryGetConnection(DbConnection owningConnection, TaskCompletionSource`1 retry, DbConnectionOptions userOptions, DbConnectionInternal oldConnection, DbConnectionInternal&amp; connection)&#xD;
-[xUnit.net 00:01:01.27]            at Microsoft.Data.ProviderBase.DbConnectionInternal.TryOpenConnectionInternal(DbConnection outerConnection, DbConnectionFactory connectionFactory, TaskCompletionSource`1 retry, DbConnectionOptions userOptions)&#xD;
-[xUnit.net 00:01:01.27]            at Microsoft.Data.SqlClient.SqlConnection.TryOpen(TaskCompletionSource`1 retry, SqlConnectionOverrides overrides)&#xD;
-[xUnit.net 00:01:01.27]            at Microsoft.Data.SqlClient.SqlConnection.Open(SqlConnectionOverrides overrides)&#xD;
-[xUnit.net 00:01:01.27]            at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternal(Boolean errorsExpected)&#xD;
-[xUnit.net 00:01:01.27]            at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.Open(Boolean errorsExpected)&#xD;
-[xUnit.net 00:01:01.27]            at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerDatabaseCreator.&lt;&gt;c__DisplayClass18_0.&lt;Exists&gt;b__0(DateTime giveUp)&#xD;
-[xUnit.net 00:01:01.27]            at Microsoft.EntityFrameworkCore.ExecutionStrategyExtensions.&lt;&gt;c__DisplayClass12_0`2.&lt;Execute&gt;b__0(DbContext _, TState s)&#xD;
-[xUnit.net 00:01:01.27]            at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.Execute[TState,TResult](TState state, Func`3 operation, Func`3 verifySucceeded)&#xD;
-[xUnit.net 00:01:01.27]            at Microsoft.EntityFrameworkCore.ExecutionStrategyExtensions.Execute[TState,TResult](IExecutionStrategy strategy, TState state, Func`2 operation, Func`2 verifySucceeded)&#xD;
-[xUnit.net 00:01:01.27]            at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerDatabaseCreator.Exists(Boolean retryOnNotExists)&#xD;
-[xUnit.net 00:01:01.27]            at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerDatabaseCreator.Exists()&#xD;
-[xUnit.net 00:01:01.27]            at Microsoft.EntityFrameworkCore.Storage.RelationalDatabaseCreator.EnsureCreated()&#xD;
-[xUnit.net 00:01:01.27]            at Microsoft.EntityFrameworkCore.Infrastructure.DatabaseFacade.EnsureCreated()&#xD;
-[xUnit.net 00:01:01.27]         D:\Repositories\Morsys\tests\Morsys.Tests.Integration\MorsysApiFactory.cs(32,0): at Morsys.Tests.Integration.MorsysApiFactory.&lt;&gt;c.&lt;ConfigureWebHost&gt;b__0_0(IServiceCollection services)&#xD;
-[xUnit.net 00:01:01.27]            at Microsoft.Extensions.Hosting.HostApplicationBuilder.HostBuilderAdapter.ApplyChanges()&#xD;
-[xUnit.net 00:01:01.27]            at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()&#xD;
-[xUnit.net 00:01:01.27]            at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()&#xD;
-[xUnit.net 00:01:01.27]         D:\Repositories\Morsys\src\Morsys.Api\Program.cs(17,0): at Program.&lt;Main&gt;$(String[] args)&#xD;
-[xUnit.net 00:01:01.27]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
-[xUnit.net 00:01:01.27]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)&#xD;
-[xUnit.net 00:01:01.27]         --- End of stack trace from previous location ---&#xD;
-[xUnit.net 00:01:01.27]            at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.CreateHost()&#xD;
-[xUnit.net 00:01:01.27]            at Microsoft.Extensions.Hosting.HostFactoryResolver.&lt;&gt;c__DisplayClass10_0.&lt;ResolveHostFactory&gt;b__0(String[] args)&#xD;
-[xUnit.net 00:01:01.27]            at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.Build()&#xD;
-[xUnit.net 00:01:01.27]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)&#xD;
-[xUnit.net 00:01:01.27]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)&#xD;
-[xUnit.net 00:01:01.27]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()&#xD;
-[xUnit.net 00:01:01.27]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateDefaultClient(DelegatingHandler[] handlers)&#xD;
-[xUnit.net 00:01:01.27]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateDefaultClient(Uri baseAddress, DelegatingHandler[] handlers)&#xD;
-[xUnit.net 00:01:01.27]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateClient(WebApplicationFactoryClientOptions options)&#xD;
-[xUnit.net 00:01:01.27]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateClient()&#xD;
-[xUnit.net 00:01:01.27]         D:\Repositories\Morsys\tests\Morsys.Tests.Integration\Features\Orders\ReceiveOrderTests.cs(17,0): at Morsys.Tests.Integration.Features.Orders.ReceiveOrderTests..ctor(MorsysApiFactory factory)&#xD;
-[xUnit.net 00:01:01.27]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)&#xD;
-[xUnit.net 00:01:01.27]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)&#xD;
-[xUnit.net 00:01:01.27]   Finished:    Morsys.Tests.Integration&#xD;
+[xUnit.net 00:00:00.05]   Discovering: Morsys.Tests.Integration&#xD;
+[xUnit.net 00:00:00.08]   Discovered:  Morsys.Tests.Integration&#xD;
+[xUnit.net 00:00:00.10]   Starting:    Morsys.Tests.Integration&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (13ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT 1&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (10ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      IF EXISTS&#xD;
+          (SELECT *&#xD;
+           FROM [sys].[objects] o&#xD;
+           WHERE [o].[type] = 'U'&#xD;
+           AND [o].[is_ms_shipped] = 0&#xD;
+           AND [o].[object_id] NOT IN (SELECT [ep].[major_id]&#xD;
+              FROM [sys].[extended_properties] AS [ep]&#xD;
+              WHERE [ep].[minor_id] = 0&#xD;
+                  AND [ep].[class] = 1&#xD;
+                  AND [ep].[name] = N'microsoft_database_tools_support'&#xD;
+          )&#xD;
+      )&#xD;
+      SELECT 1 ELSE SELECT 0&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT 1&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
+      IF EXISTS&#xD;
+          (SELECT *&#xD;
+           FROM [sys].[objects] o&#xD;
+           WHERE [o].[type] = 'U'&#xD;
+           AND [o].[is_ms_shipped] = 0&#xD;
+           AND [o].[object_id] NOT IN (SELECT [ep].[major_id]&#xD;
+              FROM [sys].[extended_properties] AS [ep]&#xD;
+              WHERE [ep].[minor_id] = 0&#xD;
+                  AND [ep].[class] = 1&#xD;
+                  AND [ep].[name] = N'microsoft_database_tools_support'&#xD;
+          )&#xD;
+      )&#xD;
+      SELECT 1 ELSE SELECT 0&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\Repositories\Morsys\src\Morsys.Api&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (15ms) [Parameters=[@p='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [l].[Id], [l].[Code], [l].[Name]&#xD;
+      FROM [Locations] AS [l]&#xD;
+      WHERE [l].[Id] = @p&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (3ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = DateTime2), @p2='?' (Size = 100), @p3='?' (DbType = DateTime2), @p4='?' (DbType = Guid), @p5='?' (Size = 50), @p6='?' (Size = 50), @p7='?' (Size = 20), @p8='?' (Size = 200), @p9='?' (DbType = Int32), @p10='?' (DbType = DateTime2), @p11='?' (Size = 20), @p12='?' (Size = 100), @p13='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p14='?' (DbType = Guid), @p15='?' (Size = 500), @p16='?' (Size = 100), @p17='?' (Size = 4000), @p18='?' (DbType = DateTime2), @p19='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']&#xD;
+      SET NOCOUNT ON;&#xD;
+      INSERT INTO [Orders] ([Id], [CreatedAt], [CustomerName], [EstimatedDeliveryDate], [LocationId], [LotNumber], [OrderNumber], [Priority], [ProductName], [Quantity], [ReceivedAt], [Status], [Vendor], [WeightKg])&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13);&#xD;
+      INSERT INTO [OrderEvents] ([Id], [Description], [EventType], [Metadata], [OccurredAt], [OrderId])&#xD;
+      VALUES (@p14, @p15, @p16, @p17, @p18, @p19);&#xD;
+warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]&#xD;
+      Failed to determine the https port for redirect.&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (9ms) [Parameters=[@orderId='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [o1].[Id], [o1].[CreatedAt], [o1].[CustomerName], [o1].[EstimatedDeliveryDate], [o1].[LocationId], [o1].[LotNumber], [o1].[OrderNumber], [o1].[Priority], [o1].[ProductName], [o1].[Quantity], [o1].[ReceivedAt], [o1].[Status], [o1].[Vendor], [o1].[WeightKg], [o0].[Id], [o0].[Description], [o0].[EventType], [o0].[Metadata], [o0].[OccurredAt], [o0].[OrderId]&#xD;
+      FROM (&#xD;
+          SELECT TOP(1) [o].[Id], [o].[CreatedAt], [o].[CustomerName], [o].[EstimatedDeliveryDate], [o].[LocationId], [o].[LotNumber], [o].[OrderNumber], [o].[Priority], [o].[ProductName], [o].[Quantity], [o].[ReceivedAt], [o].[Status], [o].[Vendor], [o].[WeightKg]&#xD;
+          FROM [Orders] AS [o]&#xD;
+          WHERE [o].[Id] = @orderId&#xD;
+      ) AS [o1]&#xD;
+      LEFT JOIN [OrderEvents] AS [o0] ON [o1].[Id] = [o0].[OrderId]&#xD;
+      ORDER BY [o1].[Id]&#xD;
+fail: Morsys.Api.Infrastructure.Middleware.ErrorHandlingMiddleware[0]&#xD;
+      Unhandled exception on POST /api/orders/2f687eb7-d2e5-413d-bae8-6fd154c04feb/finalize&#xD;
+      Morsys.Api.Infrastructure.Exceptions.BusinessException: Solo se pueden finalizar �rdenes en estado 'InProgress'&#xD;
+         at Morsys.Api.Features.Orders.FinalizeOrder.FinalizeOrderHandler.HandleAsync(Guid orderId, CancellationToken ct) in D:\Repositories\Morsys\src\Morsys.Api\Features\Orders\FinalizeOrder\Handler.cs:line 19&#xD;
+         at Morsys.Api.Features.Orders.FinalizeOrder.Endpoint.&lt;&gt;c.&lt;&lt;MapFinalizeOrderEndpoint&gt;b__0_0&gt;d.MoveNext() in D:\Repositories\Morsys\src\Morsys.Api\Features\Orders\FinalizeOrder\Endpoint.cs:line 9&#xD;
+      --- End of stack trace from previous location ---&#xD;
+         at Microsoft.AspNetCore.Http.RequestDelegateFactory.ExecuteTaskResult[T](Task`1 task, HttpContext httpContext)&#xD;
+         at Morsys.Api.Infrastructure.Middleware.ErrorHandlingMiddleware.InvokeAsync(HttpContext context) in D:\Repositories\Morsys\src\Morsys.Api\Infrastructure\Middleware\ErrorHandlingMiddleware.cs:line 19&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (2ms) [Parameters=[@orderId='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [o].[Id], [o].[CreatedAt], [o].[CustomerName], [o].[EstimatedDeliveryDate], [o].[LocationId], [o].[LotNumber], [o].[OrderNumber], [o].[Priority], [o].[ProductName], [o].[Quantity], [o].[ReceivedAt], [o].[Status], [o].[Vendor], [o].[WeightKg]&#xD;
+      FROM [Orders] AS [o]&#xD;
+      WHERE [o].[Id] = @orderId&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (1ms) [Parameters=[@request_LocationCode='?' (Size = 20)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT TOP(1) [l].[Id], [l].[Code], [l].[Name]&#xD;
+      FROM [Locations] AS [l]&#xD;
+      WHERE [l].[Code] = @request_LocationCode&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (Size = 500), @p2='?' (Size = 100), @p3='?' (Size = 4000), @p4='?' (DbType = DateTime2), @p5='?' (DbType = Guid), @p9='?' (DbType = Guid), @p6='?' (DbType = Guid), @p7='?' (DbType = DateTime2), @p8='?' (Size = 20)], CommandType='Text', CommandTimeout='30']&#xD;
+      SET NOCOUNT ON;&#xD;
+      INSERT INTO [OrderEvents] ([Id], [Description], [EventType], [Metadata], [OccurredAt], [OrderId])&#xD;
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5);&#xD;
+      UPDATE [Orders] SET [LocationId] = @p6, [ReceivedAt] = @p7, [Status] = @p8&#xD;
+      OUTPUT 1&#xD;
+      WHERE [Id] = @p9;&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (7ms) [Parameters=[@orderId='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']&#xD;
+      SELECT [o1].[Id], [o1].[CreatedAt], [o1].[CustomerName], [o1].[EstimatedDeliveryDate], [o1].[LocationId], [o1].[LotNumber], [o1].[OrderNumber], [o1].[Priority], [o1].[ProductName], [o1].[Quantity], [o1].[ReceivedAt], [o1].[Status], [o1].[Vendor], [o1].[WeightKg], [o0].[Id], [o0].[Description], [o0].[EventType], [o0].[Metadata], [o0].[OccurredAt], [o0].[OrderId]&#xD;
+      FROM (&#xD;
+          SELECT TOP(1) [o].[Id], [o].[CreatedAt], [o].[CustomerName], [o].[EstimatedDeliveryDate], [o].[LocationId], [o].[LotNumber], [o].[OrderNumber], [o].[Priority], [o].[ProductName], [o].[Quantity], [o].[ReceivedAt], [o].[Status], [o].[Vendor], [o].[WeightKg]&#xD;
+          FROM [Orders] AS [o]&#xD;
+          WHERE [o].[Id] = @orderId&#xD;
+      ) AS [o1]&#xD;
+      LEFT JOIN [OrderEvents] AS [o0] ON [o1].[Id] = [o0].[OrderId]&#xD;
+      ORDER BY [o1].[Id]&#xD;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
+      Executed DbCommand (3ms) [Parameters=[@p5='?' (DbType = Guid), @p0='?' (Size = 500), @p1='?' (Size = 100), @p2='?' (Size = 4000), @p3='?' (DbType = DateTime2), @p4='?' (DbType = Guid), @p7='?' (DbType = Guid), @p6='?' (Size = 20)], CommandType='Text', CommandTimeout='30']&#xD;
+      SET NOCOUNT ON;&#xD;
+      UPDATE [OrderEvents] SET [Description] = @p0, [EventType] = @p1, [Metadata] = @p2, [OccurredAt] = @p3, [OrderId] = @p4&#xD;
+      OUTPUT 1&#xD;
+      WHERE [Id] = @p5;&#xD;
+      UPDATE [Orders] SET [Status] = @p6&#xD;
+      OUTPUT 1&#xD;
+      WHERE [Id] = @p7;&#xD;
+fail: Morsys.Api.Infrastructure.Middleware.ErrorHandlingMiddleware[0]&#xD;
+      Unhandled exception on POST /api/orders/2f687eb7-d2e5-413d-bae8-6fd154c04feb/finalize&#xD;
+      Microsoft.EntityFrameworkCore.DbUpdateConcurrencyException: The database operation was expected to affect 1 row(s), but actually affected 0 row(s); data may have been modified or deleted since entities were loaded. See https://go.microsoft.com/fwlink/?LinkId=527962 for information on understanding and handling optimistic concurrency exceptions.&#xD;
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ThrowAggregateUpdateConcurrencyExceptionAsync(RelationalDataReader reader, Int32 commandIndex, Int32 expectedRowsAffected, Int32 rowsAffected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeResultSetWithRowsAffectedOnlyAsync(Int32 commandIndex, RelationalDataReader reader, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeAsync(RelationalDataReader reader, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.SqlServer.Update.Internal.SqlServerModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+         at Morsys.Api.Features.Orders.FinalizeOrder.FinalizeOrderHandler.HandleAsync(Guid orderId, CancellationToken ct) in D:\Repositories\Morsys\src\Morsys.Api\Features\Orders\FinalizeOrder\Handler.cs:line 34&#xD;
+         at Morsys.Api.Features.Orders.FinalizeOrder.Endpoint.&lt;&gt;c.&lt;&lt;MapFinalizeOrderEndpoint&gt;b__0_0&gt;d.MoveNext() in D:\Repositories\Morsys\src\Morsys.Api\Features\Orders\FinalizeOrder\Endpoint.cs:line 9&#xD;
+      --- End of stack trace from previous location ---&#xD;
+         at Microsoft.AspNetCore.Http.RequestDelegateFactory.ExecuteTaskResult[T](Task`1 task, HttpContext httpContext)&#xD;
+         at Morsys.Api.Infrastructure.Middleware.ErrorHandlingMiddleware.InvokeAsync(HttpContext context) in D:\Repositories\Morsys\src\Morsys.Api\Infrastructure\Middleware\ErrorHandlingMiddleware.cs:line 19&#xD;
+[xUnit.net 00:00:01.57]       Assert.Equal() Failure: Values differ&#xD;
+[xUnit.net 00:00:01.57]       Expected: OK&#xD;
+[xUnit.net 00:00:01.57]       Actual:   InternalServerError&#xD;
+[xUnit.net 00:00:01.57]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.58]         D:\Repositories\Morsys\tests\Morsys.Tests.Integration\Features\Orders\WorkflowTests.cs(63,0): at Morsys.Tests.Integration.Features.Orders.WorkflowTests.CompleteWorkflow_FromCreatedToCompleted_ShouldYieldFullAuditAndCorrectState()&#xD;
+[xUnit.net 00:00:01.58]         --- End of stack trace from previous location ---&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+[xUnit.net 00:00:01.59]   Finished:    Morsys.Tests.Integration&#xD;
 </StdOut>
     </Output>
     <RunInfos>
-      <RunInfo computerName="DESKTOP-E6HRFV7" outcome="Error" timestamp="2026-04-06T12:18:50.6574460-04:00">
-        <Text>[xUnit.net 00:01:01.26]     Morsys.Tests.Integration.Features.Orders.ReceiveOrderTests.ReceiveOrder_WhenOrderExists_ShouldReturnOkAndChangeStatus [FAIL]</Text>
+      <RunInfo computerName="DESKTOP-E6HRFV7" outcome="Error" timestamp="2026-04-06T17:09:35.5041951-04:00">
+        <Text>[xUnit.net 00:00:01.57]     Morsys.Tests.Integration.Features.Orders.WorkflowTests.CompleteWorkflow_FromCreatedToCompleted_ShouldYieldFullAuditAndCorrectState [FAIL]</Text>
       </RunInfo>
     </RunInfos>
   </ResultSummary>

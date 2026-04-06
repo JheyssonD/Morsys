@@ -108,8 +108,9 @@
                           title="Ver Historial">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                   </button>
-                  <button class="px-4 py-1.5 bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white text-xs font-black rounded-lg transition-all active:scale-95 uppercase tracking-widest whitespace-nowrap border border-blue-100">
-                    {{ 'APP.ACTIONS.FINISH' | translate }}
+                  <button (click)="finalizeOrder(order)"
+                          class="px-4 py-1.5 bg-indigo-600 text-white hover:bg-indigo-700 text-xs font-black rounded-lg transition-all active:scale-95 uppercase tracking-widest whitespace-nowrap shadow-md shadow-indigo-200 border border-indigo-500">
+                    ✅ {{ 'APP.ACTIONS.FINISH' | translate }}
                   </button>
                 } @else {
                   <button (click)="openHistoryModal(order)"

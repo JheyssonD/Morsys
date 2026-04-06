@@ -144,4 +144,21 @@ export class OrderListComponent implements OnInit {
     this.notificationService.success(MESSAGES.ORDERS.RECEIVE_SUCCESS(shortId, locationCode));
     this.loadOrders(); 
   }
+
+  finalizeOrder(order: Order): void {
+    if (confirm(`¿Desea finalizar la entrega de la orden ${order.orderNumber}?`)) {
+      this.orderService.finalizeOrder(order.id).subscribe({
+        next: () => {
+          this.notificationService.success(`Entrega de orden ${order.orderNumber} finalizada exitosamente.`);
+          // Optimistic UI Update utilizing Signals
+          this.orders.update(orders => 
+            orders.map(o => o.id === order.id ? { ...o, status: OrderStatus.Completed } as Order : o)
+          );
+        },
+        error: (err) => {
+          this.notificationService.error(err.error?.message || 'Error al finalizar la orden.');
+        }
+      });
+    }
+  }
 }

@@ -1,7 +1,5 @@
 using Microsoft.EntityFrameworkCore;
 using Morsys.Api.Infrastructure.Persistence;
-using Microsoft.EntityFrameworkCore;
-using Morsys.Api.Infrastructure.Persistence;
 using Morsys.Api.Infrastructure.Persistence.Entities;
 using Morsys.Api.Infrastructure.Exceptions;
 
@@ -39,10 +37,12 @@ public class ReceiveOrderHandler(MorsysDbContext context)
 
         context.OrderEvents.Add(new OrderEvent
         {
-            OrderId = order.Id,
+            Id = Guid.NewGuid(),
+            OrderId = orderId,
             EventType = "Received",
-            Description = "Order received at location.",
-            Metadata = $"{{\"LocationCode\": \"{request.LocationCode}\"}}"
+            Description = $"Order received at location {location.Name}",
+            Metadata = $"LocationCode:{location.Code}",
+            OccurredAt = DateTime.UtcNow
         });
 
         await context.SaveChangesAsync(cancellationToken);
