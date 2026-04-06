@@ -18,4 +18,8 @@ export class OrderService {
   getOrders(): Observable<Order[]> {
     return this.http.get<Order[]>(this.apiUrl);
   }
+
+  createOrder(productName: string, quantity: number): Observable<{ id: string }> {
+    return this.http.post<{ id: string }>(this.apiUrl, { productName, quantity });
+  }
 }

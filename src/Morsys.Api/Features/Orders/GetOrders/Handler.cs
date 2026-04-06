@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Morsys.Api.Features.Orders.GetOrders;
 
-public record GetOrdersResponse(Guid Id, string Status, DateTime CreatedAt);
+public record GetOrdersResponse(Guid Id, string OrderNumber, string ProductName, int Quantity, string Status, DateTime CreatedAt);
 
 public class GetOrdersHandler
 {
@@ -18,7 +18,7 @@ public class GetOrdersHandler
     {
         return await _context.Orders
             .OrderByDescending(o => o.CreatedAt)
-            .Select(o => new GetOrdersResponse(o.Id, o.Status.ToString(), o.CreatedAt))
+            .Select(o => new GetOrdersResponse(o.Id, o.OrderNumber, o.ProductName, o.Quantity, o.Status.ToString(), o.CreatedAt))
             .ToListAsync(cancellationToken);
     }
 }
