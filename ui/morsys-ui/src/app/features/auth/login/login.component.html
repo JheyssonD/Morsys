@@ -1,9 +1,9 @@
-<div class="min-h-screen bg-morsys-bg flex items-center justify-center p-4 font-sans">
+<div class="min-h-screen bg-morsys-bg flex items-center justify-center p-4 font-sans transition-colors duration-300">
 
   <!-- Ambient glow blobs -->
   <div class="absolute inset-0 overflow-hidden pointer-events-none">
     <div class="absolute -top-40 -left-40 w-96 h-96 bg-morsys-primary/5 rounded-full blur-3xl"></div>
-    <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-morsys-header/5 rounded-full blur-3xl"></div>
+    <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-morsys-primary/3 rounded-full blur-3xl"></div>
   </div>
 
   <!-- Login Card -->
@@ -16,21 +16,21 @@
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
         </svg>
       </div>
-      <h1 class="text-3xl font-black text-white tracking-widest uppercase">MORSYS</h1>
-      <p class="text-morsys-header text-xs font-bold mt-1 tracking-widest uppercase">Sistema de Gestión Industrial</p>
+      <h1 class="text-3xl font-black text-morsys-text tracking-widest uppercase">MORSYS</h1>
+      <p class="text-morsys-muted text-xs font-bold mt-1 tracking-widest uppercase">{{ 'APP.HEADER_SUBTITLE' | translate }}</p>
     </div>
 
     <!-- Surface Card -->
-    <div class="bg-morsys-surface border border-slate-600 rounded-lg p-8 shadow-2xl">
-      <h2 class="text-lg font-bold text-slate-200 mb-6 uppercase tracking-wider">Iniciar Sesión</h2>
+    <div class="card p-8">
+      <h2 class="text-lg font-bold text-morsys-text mb-6 uppercase tracking-wider">Iniciar Sesión</h2>
 
       <!-- Error Alert -->
       @if (errorMessage()) {
-        <div class="mb-4 p-3.5 bg-red-500/10 border border-red-500/50 rounded flex items-start gap-3">
-          <svg class="w-5 h-5 text-red-400 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div class="mb-4 p-3.5 bg-red-500/10 border border-red-500/40 rounded flex items-start gap-3">
+          <svg class="w-5 h-5 text-red-500 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
           </svg>
-          <span class="text-red-300 text-sm font-medium">{{ errorMessage() }}</span>
+          <span class="text-red-500 dark:text-red-400 text-sm font-medium">{{ errorMessage() }}</span>
         </div>
       }
 
@@ -38,37 +38,33 @@
 
         <!-- Email -->
         <div class="mb-4">
-          <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2" for="email">
-            Email
-          </label>
+          <label class="form-label mb-2" for="email">Email</label>
           <input
             id="email"
             type="email"
             formControlName="email"
             autocomplete="email"
             placeholder="admin@morsys.com"
-            class="w-full bg-morsys-bg border border-slate-600 rounded px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-morsys-primary focus:ring-1 focus:ring-morsys-primary transition-all font-mono text-sm"
+            class="form-input font-mono text-sm"
             [class.border-red-500]="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
           @if (loginForm.get('email')?.invalid && loginForm.get('email')?.touched) {
-            <p class="mt-1.5 text-red-400 text-xs font-bold">Email inválido.</p>
+            <p class="mt-1.5 text-red-500 text-xs font-bold">Email inválido.</p>
           }
         </div>
 
         <!-- Password -->
         <div class="mb-6">
-          <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2" for="password">
-            Contraseña
-          </label>
+          <label class="form-label mb-2" for="password">Contraseña</label>
           <input
             id="password"
             type="password"
             formControlName="password"
             autocomplete="current-password"
             placeholder="••••••••"
-            class="w-full bg-morsys-bg border border-slate-600 rounded px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-morsys-primary focus:ring-1 focus:ring-morsys-primary transition-all font-mono text-sm tracking-widest"
+            class="form-input font-mono text-sm tracking-widest"
             [class.border-red-500]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
           @if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched) {
-            <p class="mt-1.5 text-red-400 text-xs font-bold">Mínimo 6 caracteres.</p>
+            <p class="mt-1.5 text-red-500 text-xs font-bold">Mínimo 6 caracteres.</p>
           }
         </div>
 
@@ -77,9 +73,9 @@
           id="loginSubmit"
           type="submit"
           [disabled]="loginForm.invalid || isSubmitting()"
-          class="w-full py-3.5 btn--primary rounded font-black shadow-lg
+          class="w-full py-3.5 btn btn--primary rounded
                  disabled:opacity-40 disabled:cursor-not-allowed
-                 transition-all flex items-center justify-center gap-2 text-sm uppercase tracking-widest">
+                 flex items-center justify-center gap-2">
           @if (isSubmitting()) {
             <svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
               <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -99,7 +95,7 @@
 
     <!-- Default credentials hint (dev only) -->
     <div class="text-center mt-6">
-      <p class="text-slate-500 font-mono text-xs">
+      <p class="text-morsys-muted font-mono text-xs">
         admin&#64;morsys.com · Admin&#64;Morsys2024!
       </p>
     </div>

@@ -6,47 +6,102 @@
 @tailwind utilities;
 
 @layer base {
-  /* LIGHT MODE (Default) - Industrial Clean */
+  /* LIGHT MODE - Industrial Clean */
   :root {
-    --color-bg: #F1F5F9; /* slate-100 */
-    --color-surface: #FFFFFF; /* white puro */
-    --color-header: #1E293B; /* slate-800 - Unified Header */
-    --color-text: #0F172A; /* slate-900 */
-    --color-muted: #64748B; /* slate-500 */
-    --color-border: #E2E8F0; /* slate-200 */
+    --color-bg: #F8FAFC;       /* slate-50  */
+    --color-surface: #FFFFFF;  /* white     */
+    --color-header: #1E293B;   /* slate-800 */
+    --color-text: #1E293B;     /* slate-800 — high contrast on white */
+    --color-muted: #64748B;    /* slate-500 */
+    --color-border: #E2E8F0;   /* slate-200 */
   }
 
   /* DARK MODE - Deep Slate */
   .dark {
-    --color-bg: #0F172A; /* slate-900 */
-    --color-surface: #1E293B; /* slate-800 */
-    --color-header: #1E293B; /* slate-800 */
-    --color-text: #F1F5F9; /* slate-50 */
-    --color-muted: #94A3B8; /* slate-400 */
-    --color-border: #334155; /* slate-700 */
+    --color-bg: #0F172A;       /* slate-900 */
+    --color-surface: #1E293B;  /* slate-800 */
+    --color-header: #1E293B;   /* slate-800 */
+    --color-text: #F1F5F9;     /* slate-100 */
+    --color-muted: #94A3B8;    /* slate-400 */
+    --color-border: #334155;   /* slate-700 */
   }
-  
+
   body {
-    @apply bg-morsys-bg text-morsys-text font-sans antialiased selection:bg-morsys-primary selection:text-white transition-colors duration-300;
+    @apply bg-morsys-bg text-morsys-text font-sans antialiased
+           selection:bg-morsys-primary selection:text-white
+           transition-colors duration-300;
   }
 }
 
 @layer components {
-  /* Common standard primitives */
+  /* ── Buttons ─────────────────────────────────── */
   .btn {
-    @apply px-4 py-2 font-bold rounded-lg transition-all active:scale-95 text-sm uppercase tracking-widest;
+    @apply px-4 py-2 font-bold rounded-lg transition-all active:scale-95
+           text-sm uppercase tracking-widest;
   }
-  
+
   .btn--primary {
-    @apply bg-morsys-primary text-white shadow-lg shadow-morsys-primary/20 hover:shadow-morsys-primary/40 hover:-translate-y-0.5;
+    @apply bg-morsys-primary text-white shadow-lg shadow-morsys-primary/20
+           hover:shadow-morsys-primary/40 hover:-translate-y-0.5;
   }
 
   .btn--outline {
-    @apply border-2 border-morsys-border text-morsys-text hover:border-morsys-primary hover:text-morsys-primary transition-colors;
+    @apply border-2 border-morsys-border text-morsys-text
+           hover:border-morsys-primary hover:text-morsys-primary transition-colors;
   }
 
-  /* Data layout norms */
+  .btn--danger {
+    @apply border-2 border-red-500/50 text-red-500
+           hover:bg-red-500 hover:text-white transition-all;
+  }
+
+  /* ── Card / Surface ──────────────────────────── */
+  .card {
+    @apply bg-morsys-surface border border-morsys-border rounded-lg shadow-md
+           transition-colors duration-300;
+  }
+
+  /* ── Form Elements ───────────────────────────── */
+  .form-label {
+    @apply block text-xs font-bold text-morsys-muted uppercase tracking-widest;
+  }
+
+  .form-input {
+    @apply w-full px-4 py-3 rounded
+           bg-morsys-bg border border-morsys-border
+           text-morsys-text placeholder-morsys-muted
+           focus:ring-1 focus:ring-morsys-primary focus:border-morsys-primary
+           outline-none transition-colors duration-300;
+  }
+
+  .form-select {
+    @apply w-full px-4 py-3 rounded appearance-none
+           bg-morsys-bg border border-morsys-border
+           text-morsys-text font-bold
+           focus:ring-1 focus:ring-morsys-primary focus:border-morsys-primary
+           outline-none transition-colors duration-300 cursor-pointer;
+  }
+
+  /* ── Data ────────────────────────────────────── */
   .data-grid-numeric {
     @apply font-mono text-right tabular-nums tracking-tighter;
+  }
+
+  /* ── Status Badges ───────────────────────────── */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-1 rounded-lg
+           text-[10px] font-black uppercase tracking-widest border;
+  }
+
+  .badge--created {
+    @apply bg-slate-500/10 text-morsys-muted border-morsys-border;
+  }
+
+  .badge--inprogress {
+    @apply bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30;
+  }
+
+  .badge--completed {
+    @apply bg-aquamarine/10 text-aquamarine-darkest dark:text-aquamarine border-aquamarine/40;
   }
 }
