@@ -1,14 +1,14 @@
 <div class="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6">
   <!-- Backdrop -->
-  <div class="absolute inset-0 bg-gray-900/50 backdrop-blur-sm transition-opacity" (click)="onCancel()"></div>
+  <div class="absolute inset-0 bg-slate-900/80 backdrop-blur-md transition-opacity" (click)="onCancel()"></div>
 
   <!-- Modal Content -->
-  <div class="relative bg-white rounded-xl shadow-2xl w-full max-w-md transform transition-all overflow-hidden flex flex-col" (click)="$event.stopPropagation()">
+  <div class="relative bg-morsys-surface border border-morsys-border rounded-lg shadow-2xl w-full max-w-md transform transition-all overflow-hidden flex flex-col" (click)="$event.stopPropagation()">
     
     <!-- Header -->
-    <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between bg-gray-50/50">
-      <h2 class="text-xl font-black text-gray-800 tracking-tight">{{ 'RECEIVE.TITLE' | translate }}</h2>
-      <button class="text-gray-400 hover:text-gray-600 transition-colors p-1" (click)="onCancel()" aria-label="Close">
+    <div class="px-6 py-4 border-b border-morsys-border flex items-center justify-between bg-morsys-surface">
+      <h2 class="text-xl font-black text-morsys-text tracking-tight">{{ 'RECEIVE.TITLE' | translate }}</h2>
+      <button class="text-morsys-muted hover:text-morsys-text transition-colors p-1" (click)="onCancel()" aria-label="Close">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
       </button>
     </div>
@@ -18,22 +18,22 @@
       <div class="px-6 py-6 space-y-5">
         
         @if (errorMessage()) {
-          <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm font-medium flex items-start gap-2">
+          <div class="bg-red-500/10 border border-red-500/50 text-red-500 px-4 py-3 rounded text-sm font-medium flex items-start gap-2">
             <span class="mt-0.5">⚠️</span>
             <span>{{ errorMessage() }}</span>
           </div>
         }
 
         <div class="space-y-2">
-          <label for="locationCode" class="block text-sm font-bold text-gray-700 uppercase tracking-wide">
-            {{ 'RECEIVE.LOCATION_CODE' | translate }} <span class="text-morsys-red">*</span>
+          <label for="locationCode" class="block text-sm font-bold text-morsys-muted uppercase tracking-wide">
+            {{ 'RECEIVE.LOCATION_CODE' | translate }} <span class="text-morsys-primary">*</span>
           </label>
           
           <div class="relative">
             <input 
               type="text" 
               id="locationCode" 
-              class="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-morsys-red/20 focus:border-morsys-red transition-all uppercase placeholder:normal-case font-medium text-gray-900" 
+              class="w-full px-4 py-2.5 bg-morsys-bg border border-morsys-border rounded text-morsys-text focus:outline-none focus:ring-1 focus:ring-morsys-primary focus:border-morsys-primary transition-all uppercase font-mono" 
               formControlName="locationCode" 
               [placeholder]="'RECEIVE.PLACEHOLDER' | translate"
               list="morsys-locations"
@@ -47,7 +47,7 @@
           </div>
 
           @if (isNewLocation()) {
-            <div class="flex items-center gap-2 text-blue-600 bg-blue-50 px-3 py-2 rounded-md animate-pulse">
+            <div class="flex items-center gap-2 text-morsys-primary bg-morsys-primary/10 px-3 py-2 rounded-sm border border-morsys-primary/30 animate-pulse mt-2">
               <span class="text-sm">ℹ️</span>
               <p class="text-xs font-semibold">{{ 'RECEIVE.NEW_LOCATION_WARNING' | translate }}</p>
             </div>
@@ -56,18 +56,18 @@
       </div>
 
       <!-- Footer -->
-      <div class="px-6 py-4 bg-gray-50 border-t border-gray-100 flex justify-end gap-3">
+      <div class="px-6 py-4 bg-morsys-surface border-t border-morsys-border flex justify-end gap-3">
         <button type="button" class="btn btn--outline !py-2 !px-5" (click)="onCancel()" [disabled]="isSubmitting()">
           {{ 'RECEIVE.CANCEL' | translate }}
         </button>
-        <button type="submit" class="btn btn--primary !py-2 !px-6 shadow-md shadow-red-200" [disabled]="receiveForm.invalid || isSubmitting()">
+        <button type="submit" class="btn btn--primary !py-2 !px-6" [disabled]="receiveForm.invalid || isSubmitting()">
           @if (isSubmitting()) {
             <div class="flex items-center gap-2">
               <div class="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
               <span>{{ 'RECEIVE.PROCESSING' | translate }}</span>
             </div>
           } @else {
-            <span>{{ 'RECEIVE.CONFIRM' | translate }}</span>
+            <span class="tracking-widest uppercase">{{ 'RECEIVE.CONFIRM' | translate }}</span>
           }
         </button>
       </div>

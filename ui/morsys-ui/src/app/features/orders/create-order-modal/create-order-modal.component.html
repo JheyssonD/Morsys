@@ -1,17 +1,17 @@
 <div class="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
   <!-- Backdrop -->
-  <div class="fixed inset-0 bg-gray-900/60 backdrop-blur-sm transition-opacity" (click)="onCancel()"></div>
+  <div class="fixed inset-0 bg-slate-900/80 backdrop-blur-md transition-opacity" (click)="onCancel()"></div>
 
   <!-- Modal Content -->
-  <div class="relative bg-white rounded-2xl shadow-2xl w-full max-w-2xl transform transition-all overflow-hidden flex flex-col my-8" (click)="$event.stopPropagation()">
+  <div class="relative bg-morsys-surface rounded-lg shadow-2xl w-full max-w-2xl transform transition-all overflow-hidden flex flex-col my-8 border border-morsys-border" (click)="$event.stopPropagation()">
     
     <!-- Header -->
-    <div class="px-8 py-5 border-b border-gray-100 flex items-center justify-between bg-white sticky top-0 z-10">
+    <div class="px-8 py-5 border-b border-morsys-border flex items-center justify-between bg-morsys-surface sticky top-0 z-10">
       <div>
-        <h2 class="text-2xl font-black text-gray-900 leading-tight">{{ 'CREATE.TITLE' | translate }}</h2>
-        <p class="text-sm text-gray-500 font-medium mt-1">Completa los detalles de la carga para iniciar el proceso</p>
+        <h2 class="text-2xl font-black text-morsys-text leading-tight uppercase tracking-widest">{{ 'CREATE.TITLE' | translate }}</h2>
+        <p class="text-sm text-morsys-muted font-medium mt-1">Completa los detalles de la carga para iniciar el proceso</p>
       </div>
-      <button class="text-gray-400 hover:text-gray-600 transition-all hover:rotate-90 p-2 rounded-full hover:bg-gray-100" (click)="onCancel()">
+      <button class="text-morsys-muted hover:text-morsys-text transition-all hover:bg-morsys-bg p-2 rounded" (click)="onCancel()">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
       </button>
     </div>
@@ -21,51 +21,51 @@
       <div class="px-8 py-6 space-y-8 overflow-y-auto max-h-[65vh]">
         
         @if (errorMessage()) {
-          <div class="bg-red-50 border-l-4 border-red-500 text-red-700 p-4 rounded shadow-sm text-sm font-semibold flex items-center gap-3">
+          <div class="bg-red-500/10 border-l-4 border-red-500/50 text-red-300 p-4 rounded text-sm font-semibold flex items-center gap-3">
             <span class="text-xl">⚠️</span>
             <span>{{ errorMessage() }}</span>
           </div>
         }
 
         <!-- Section 1: Core Data -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pb-6 border-b border-gray-50">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pb-6 border-b border-morsys-border">
           <div class="space-y-2">
-            <label class="block text-xs font-bold text-gray-500 uppercase tracking-widest">{{ 'APP.FIELDS.PRODUCT' | translate }} *</label>
+            <label class="block text-xs font-bold text-morsys-muted uppercase tracking-widest">{{ 'APP.FIELDS.PRODUCT' | translate }} <span class="text-morsys-primary">*</span></label>
             <input type="text" formControlName="productName" 
-                   class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-morsys-red/20 focus:border-morsys-red outline-none transition-all font-medium text-gray-900"
+                   class="w-full px-4 py-3 bg-morsys-bg border border-morsys-border rounded focus:ring-1 focus:ring-morsys-primary outline-none transition-all font-mono text-morsys-text placeholder-morsys-muted"
                    placeholder="Ej: Motor Axial V8">
           </div>
           <div class="space-y-2">
-            <label class="block text-xs font-bold text-gray-500 uppercase tracking-widest">{{ 'APP.FIELDS.QUANTITY' | translate }} *</label>
+            <label class="block text-xs font-bold text-morsys-muted uppercase tracking-widest">{{ 'APP.FIELDS.QUANTITY' | translate }} <span class="text-morsys-primary">*</span></label>
             <input type="number" formControlName="quantity" 
-                   class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-morsys-red/20 focus:border-morsys-red outline-none transition-all font-medium text-gray-900">
+                   class="w-full px-4 py-3 bg-morsys-bg border border-morsys-border rounded focus:ring-1 focus:ring-morsys-primary outline-none transition-all font-mono text-morsys-text text-right">
           </div>
         </div>
 
         <!-- Section 2: Industrial Properties -->
         <div class="space-y-6">
-          <h3 class="text-sm font-bold text-gray-400 uppercase tracking-widest">{{ 'CREATE.PROPERTIES' | translate }}</h3>
+          <h3 class="text-sm font-bold text-morsys-header uppercase tracking-widest">{{ 'CREATE.PROPERTIES' | translate }}</h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div class="space-y-2">
-              <label class="block text-xs font-bold text-gray-500 uppercase tracking-widest">{{ 'APP.FIELDS.PRIORITY' | translate }}</label>
+              <label class="block text-xs font-bold text-morsys-muted uppercase tracking-widest">{{ 'APP.FIELDS.PRIORITY' | translate }}</label>
               <select formControlName="priority" 
-                      class="w-full px-4 py-3 bg-gray-100 border-none rounded-xl focus:ring-2 focus:ring-morsys-red/20 outline-none font-bold text-gray-700 appearance-none">
+                      class="w-full px-4 py-3 bg-morsys-bg border border-slate-600 rounded focus:ring-1 focus:ring-morsys-primary outline-none font-bold text-slate-300 appearance-none uppercase text-center">
                 @for (p of priorities; track p) {
                   <option [value]="p">{{ p }}</option>
                 }
               </select>
             </div>
             <div class="space-y-2">
-              <label class="block text-xs font-bold text-gray-500 uppercase tracking-widest">{{ 'APP.FIELDS.LOT' | translate }}</label>
+              <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest">{{ 'APP.FIELDS.LOT' | translate }}</label>
               <input type="text" formControlName="lotNumber" 
-                     class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-morsys-red/20 focus:border-morsys-red outline-none font-medium">
+                     class="w-full px-4 py-3 bg-morsys-bg border border-slate-600 rounded focus:ring-1 focus:ring-morsys-primary outline-none font-mono text-slate-200">
             </div>
             <div class="space-y-2">
-              <label class="block text-xs font-bold text-gray-500 uppercase tracking-widest">{{ 'APP.FIELDS.WEIGHT' | translate }}</label>
+              <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest">{{ 'APP.FIELDS.WEIGHT' | translate }}</label>
               <div class="relative">
                 <input type="number" formControlName="weightKg" 
-                       class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-morsys-red/20 outline-none font-medium pr-12">
-                <span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 font-bold text-xs">KG</span>
+                       class="w-full px-4 py-3 bg-morsys-bg border border-slate-600 rounded focus:ring-1 focus:ring-morsys-primary outline-none font-mono pr-12 text-slate-200 text-right">
+                <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 font-bold text-xs uppercase">KG</span>
               </div>
             </div>
           </div>
@@ -73,35 +73,35 @@
 
         <!-- Section 3: Logistics -->
         <div class="space-y-6">
-          <h3 class="text-sm font-bold text-gray-400 uppercase tracking-widest">{{ 'CREATE.LOGISTICS' | translate }}</h3>
+          <h3 class="text-sm font-bold text-morsys-header uppercase tracking-widest">{{ 'CREATE.LOGISTICS' | translate }}</h3>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div class="space-y-2">
-              <label class="block text-xs font-bold text-gray-500 uppercase tracking-widest">{{ 'APP.FIELDS.CUSTOMER' | translate }}</label>
+              <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest">{{ 'APP.FIELDS.CUSTOMER' | translate }}</label>
               <input type="text" formControlName="customerName" 
-                     class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-morsys-red/20 outline-none font-medium">
+                     class="w-full px-4 py-3 bg-morsys-bg border border-slate-600 rounded focus:ring-1 focus:ring-morsys-primary outline-none font-sans text-slate-200 uppercase">
             </div>
             <div class="space-y-2">
-              <label class="block text-xs font-bold text-gray-500 uppercase tracking-widest">{{ 'APP.FIELDS.ESTIMATED_DATE' | translate }}</label>
+              <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest">{{ 'APP.FIELDS.ESTIMATED_DATE' | translate }}</label>
               <input type="date" formControlName="estimatedDeliveryDate" 
-                     class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-morsys-red/20 outline-none font-medium">
+                     class="w-full px-4 py-3 bg-morsys-bg border border-slate-600 rounded focus:ring-1 focus:ring-morsys-primary outline-none font-mono text-slate-200">
             </div>
             <div class="md:col-span-2 space-y-2">
-              <label class="block text-xs font-bold text-gray-500 uppercase tracking-widest">{{ 'APP.FIELDS.VENDOR' | translate }}</label>
+              <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest">{{ 'APP.FIELDS.VENDOR' | translate }}</label>
               <input type="text" formControlName="vendor" 
-                     class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-morsys-red/20 outline-none font-medium">
+                     class="w-full px-4 py-3 bg-morsys-bg border border-slate-600 rounded focus:ring-1 focus:ring-morsys-primary outline-none font-sans text-slate-200 uppercase">
             </div>
           </div>
         </div>
       </div>
 
       <!-- Footer -->
-      <div class="px-8 py-5 bg-gray-50/80 border-t border-gray-100 flex justify-end gap-4 sticky bottom-0 z-10 backdrop-blur-md">
-        <button type="button" class="px-6 py-3 text-sm font-bold text-gray-500 hover:text-gray-700 transition-colors uppercase tracking-widest" 
+      <div class="px-8 py-5 bg-morsys-surface border-t border-slate-700 flex justify-end gap-4 sticky bottom-0 z-10">
+        <button type="button" class="btn btn--outline" 
                 (click)="onCancel()" [disabled]="isSubmitting()">
           {{ 'CREATE.CANCEL' | translate }}
         </button>
         <button type="submit" 
-                class="px-10 py-3 bg-morsys-red text-white text-sm font-black rounded-xl shadow-lg shadow-red-200 hover:shadow-red-300 hover:-translate-y-0.5 transition-all active:scale-95 disabled:opacity-50 disabled:pointer-events-none uppercase tracking-widest"
+                class="btn btn--primary"
                 [disabled]="createForm.invalid || isSubmitting()">
           @if (isSubmitting()) {
             <div class="flex items-center gap-2">
@@ -109,7 +109,7 @@
               <span>PROCESANDO...</span>
             </div>
           } @else {
-            <span>{{ 'CREATE.SAVE' | translate }}</span>
+            <span class="tracking-widest uppercase">{{ 'CREATE.SAVE' | translate }}</span>
           }
         </button>
       </div>

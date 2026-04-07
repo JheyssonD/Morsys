@@ -1,14 +1,14 @@
-<div class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-gray-900/60 backdrop-blur-sm animate-in fade-in duration-300">
+<div class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/80 backdrop-blur-md animate-in fade-in duration-300">
   
-  <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-300">
+  <div class="bg-morsys-surface border border-morsys-border w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-300">
     
     <!-- Modal Header -->
-    <div class="px-8 py-6 bg-gray-50 border-b border-gray-100 flex justify-between items-center">
+    <div class="px-8 py-6 border-b border-morsys-border flex justify-between items-center bg-morsys-surface">
       <div>
-        <h3 class="text-xl font-black text-gray-900 leading-tight">Historial de Orden</h3>
-        <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mt-1">ID: {{ orderNumber }}</p>
+        <h3 class="text-xl font-black text-morsys-text leading-tight">{{ ('APP.ACTIONS.DETAILS' | translate) || 'Historial de Orden' }}</h3>
+        <p class="text-xs font-bold text-morsys-muted uppercase tracking-widest mt-1">ID: <span class="font-mono">{{ orderNumber }}</span></p>
       </div>
-      <button (click)="onClose()" class="p-2 hover:bg-white rounded-full transition-colors text-gray-400 hover:text-gray-900">
+      <button (click)="onClose()" class="p-2 hover:bg-morsys-bg rounded transition-colors text-morsys-muted hover:text-morsys-text">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
       </button>
     </div>
@@ -19,7 +19,7 @@
       @if (historyEvents().length > 0) {
         <div class="relative">
           <!-- Continuous Vertical Line -->
-          <div class="absolute left-6 top-0 bottom-0 w-0.5 bg-gray-100"></div>
+          <div class="absolute left-6 top-0 bottom-0 w-0.5 bg-morsys-border"></div>
 
           <!-- Timeline Items -->
           <div class="space-y-12 relative">
@@ -27,7 +27,7 @@
               <div class="flex items-start gap-6 group">
                 <!-- Icon/Dot Container -->
                 <div class="relative z-10 flex flex-col items-center">
-                  <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-xl shadow-lg transition-transform group-hover:scale-110 duration-300"
+                  <div class="w-12 h-12 rounded-lg flex items-center justify-center text-xl shadow-lg transition-transform group-hover:scale-110 duration-300 border"
                        [ngClass]="getEventColor(event.eventType)">
                     {{ getEventIcon(event.eventType) }}
                   </div>
@@ -36,15 +36,15 @@
                 <!-- Event Details -->
                 <div class="flex-1 pt-1">
                   <div class="flex justify-between items-start mb-1">
-                    <h4 class="text-sm font-black text-gray-800 uppercase tracking-tight">{{ event.eventType }}</h4>
-                    <span class="text-[10px] font-bold text-gray-400 bg-gray-50 px-2 py-1 rounded">{{ event.timestamp | date:'short' }}</span>
+                    <h4 class="text-sm font-black text-morsys-text uppercase tracking-tight">{{ event.eventType }}</h4>
+                    <span class="text-[10px] font-bold text-morsys-text font-mono bg-morsys-bg border border-morsys-border px-2 py-1 rounded">{{ event.timestamp | date:'short' }}</span>
                   </div>
-                  <p class="text-sm text-gray-600 font-medium leading-relaxed mb-2">{{ event.description }}</p>
+                  <p class="text-sm text-morsys-text font-medium leading-relaxed mb-2">{{ event.description }}</p>
                   
                   @if (event.metadata) {
-                    <div class="mt-2 p-3 bg-gray-50 rounded-xl border border-gray-100 flex items-center gap-2">
-                       <span class="text-[10px] font-black text-aquamarine-darkest bg-aquamarine/20 px-2 py-0.5 rounded uppercase leading-none">Meta</span>
-                       <code class="text-[10px] font-mono text-gray-500">{{ event.metadata }}</code>
+                    <div class="mt-2 p-3 bg-morsys-bg rounded border border-morsys-border flex items-center gap-2">
+                       <span class="text-[10px] font-black text-blue-400 bg-blue-900/40 px-2 py-0.5 rounded uppercase leading-none border border-blue-500/30">Meta</span>
+                       <code class="text-[10px] font-mono text-morsys-muted">{{ event.metadata }}</code>
                     </div>
                   }
                 </div>
@@ -55,20 +55,20 @@
       } @else if (errorMessage()) {
         <div class="flex flex-col items-center justify-center py-20 text-center">
           <div class="text-4xl mb-4">⚠️</div>
-          <p class="text-gray-500 font-bold uppercase tracking-widest text-xs">{{ errorMessage() }}</p>
+          <p class="text-red-500 font-bold uppercase tracking-widest text-xs">{{ errorMessage() }}</p>
         </div>
       } @else {
         <!-- Skeleton / Loading -->
         <div class="space-y-8 animate-pulse text-center py-20">
-          <p class="text-gray-400 font-bold uppercase tracking-widest text-xs">Cargando Hoja de Vida...</p>
+          <p class="text-morsys-muted font-bold uppercase tracking-widest text-xs">Cargando Hoja de Vida...</p>
         </div>
       }
 
     </div>
 
     <!-- Modal Footer -->
-    <div class="px-8 py-6 bg-gray-50 border-t border-gray-100 text-right">
-      <button (click)="onClose()" class="px-8 py-3 bg-white border-2 border-gray-200 text-gray-700 text-sm font-black rounded-xl hover:border-gray-900 transition-all active:scale-95 uppercase tracking-widest">
+    <div class="px-8 py-6 bg-morsys-surface border-t border-morsys-border text-right">
+      <button (click)="onClose()" class="btn btn--outline">
         Cerrar
       </button>
     </div>

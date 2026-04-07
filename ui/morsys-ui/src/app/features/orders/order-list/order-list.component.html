@@ -1,6 +1,6 @@
 <div class="mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-  <h2 class="text-2xl font-black text-gray-800 tracking-tight">{{ 'APP.TABLE_ORDERS' | translate }}</h2>
-  <button class="px-6 py-2.5 bg-morsys-red text-white text-sm font-black rounded-xl shadow-lg shadow-red-200 hover:shadow-red-300 hover:-translate-y-0.5 transition-all active:scale-95 flex items-center gap-2 uppercase tracking-widest" 
+  <h2 class="text-2xl font-black text-morsys-text tracking-tight">{{ 'APP.TABLE_ORDERS' | translate }}</h2>
+  <button class="btn btn--primary flex items-center gap-2 uppercase tracking-widest text-xs" 
           (click)="openCreateModal()">
     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 4v16m8-8H4"></path></svg>
     {{ 'APP.NEW_ORDER' | translate }}
@@ -9,15 +9,15 @@
 
 <!-- Developer Tools Panel -->
 @if (environment.production === false) {
-  <div class="mb-8 p-5 bg-orange-50 border border-orange-200 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm border-dashed">
+  <div class="mb-8 p-5 bg-orange-900/20 border border-orange-500/30 rounded-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm border-dashed">
     <div class="flex items-center gap-3">
-      <div class="p-2 bg-orange-100 rounded-lg text-orange-600">🛠️</div>
+      <div class="p-2 bg-orange-500/20 rounded-lg text-orange-400">🛠️</div>
       <div>
-        <h3 class="text-sm font-black text-orange-800 uppercase tracking-widest">{{ 'APP.DEV_TOOLS' | translate }}</h3>
-        <p class="text-xs text-orange-600 font-medium">Usa estas herramientas para pruebas de estrés y volumen</p>
+        <h3 class="text-sm font-black text-orange-400 uppercase tracking-widest">{{ 'APP.DEV_TOOLS' | translate }}</h3>
+        <p class="text-xs text-orange-300/70 font-medium">Usa estas herramientas para pruebas de estrés y volumen</p>
       </div>
     </div>
-    <button class="px-4 py-2 bg-white border-2 border-orange-200 text-orange-700 text-xs font-black rounded-lg hover:bg-orange-600 hover:text-white hover:border-orange-600 transition-all active:scale-95 flex items-center gap-2 uppercase tracking-widest" 
+    <button class="px-4 py-2 bg-transparent border-2 border-orange-500/50 text-orange-400 text-xs font-black rounded-lg hover:bg-orange-500 hover:text-white transition-all active:scale-95 flex items-center gap-2 uppercase tracking-widest" 
             (click)="createRandomOrder()">
       ⚡ {{ 'APP.DEV_GENERATE' | translate }}
     </button>
@@ -25,100 +25,100 @@
 }
 
 <!-- High Density Table Container -->
-<div class="bg-white rounded-2xl shadow-xl shadow-gray-100/50 border border-gray-100 flex flex-col relative overflow-hidden h-[calc(100vh-320px)] sm:h-[calc(100vh-280px)]">
+<div class="bg-morsys-surface rounded-lg shadow-xl border border-slate-700 flex flex-col relative overflow-hidden h-[calc(100vh-320px)] sm:h-[calc(100vh-280px)]">
   
   <!-- Horizontal & Vertical Scroll Area -->
   <div class="flex-1 overflow-auto">
     <table class="w-full text-left border-separate border-spacing-0 min-w-[1200px]">
-      <thead class="sticky top-0 z-30 bg-gray-50/95 backdrop-blur-md">
+      <thead class="sticky top-0 z-30 bg-morsys-surface/95 backdrop-blur-md">
         <tr>
           <!-- Sticky Column Header -->
-          <th class="sticky left-0 z-40 bg-gray-50/95 px-6 py-4 text-xs font-black text-gray-500 uppercase tracking-widest border-b border-gray-100 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.05)]">
+          <th class="sticky left-0 z-40 bg-morsys-surface/95 px-4 h-10 text-[11px] font-black text-morsys-muted uppercase tracking-widest border-b border-morsys-border shadow-[2px_0_5px_-2px_rgba(0,0,0,0.3)]">
             {{ 'APP.FIELDS.ORDER_NUMBER' | translate }}
           </th>
-          <th class="px-6 py-4 text-xs font-black text-gray-500 uppercase tracking-widest border-b border-gray-100 w-full min-w-[300px]">{{ 'APP.FIELDS.PRODUCT' | translate }}</th>
-          <th class="px-6 py-4 text-xs font-black text-gray-500 uppercase tracking-widest border-b border-gray-100 text-center min-w-[80px]">{{ 'APP.FIELDS.QUANTITY' | translate }}</th>
-          <th class="px-6 py-4 text-xs font-black text-gray-500 uppercase tracking-widest border-b border-gray-100 text-center min-w-[100px]">{{ 'APP.FIELDS.PRIORITY' | translate }}</th>
-          <th class="px-6 py-4 text-xs font-black text-gray-500 uppercase tracking-widest border-b border-gray-100 text-center min-w-[120px]">{{ 'APP.FIELDS.LOT' | translate }}</th>
-          <th class="px-6 py-4 text-xs font-black text-gray-500 uppercase tracking-widest border-b border-gray-100 min-w-[150px]">{{ 'APP.FIELDS.VENDOR' | translate }}</th>
-          <th class="px-6 py-4 text-xs font-black text-gray-500 uppercase tracking-widest border-b border-gray-100 text-right min-w-[100px]">{{ 'APP.FIELDS.WEIGHT' | translate }}</th>
-          <th class="px-6 py-4 text-xs font-black text-gray-500 uppercase tracking-widest border-b border-gray-100 min-w-[200px]">{{ 'APP.FIELDS.CUSTOMER' | translate }}</th>
-          <th class="px-6 py-4 text-xs font-black text-gray-500 uppercase tracking-widest border-b border-gray-100">{{ 'APP.FIELDS.ESTIMATED_DATE' | translate }}</th>
-          <th class="px-6 py-4 text-xs font-black text-gray-500 uppercase tracking-widest border-b border-gray-100 text-center">{{ 'APP.FIELDS.STATUS' | translate }}</th>
-          <th class="px-6 py-4 text-xs font-black text-gray-500 uppercase tracking-widest border-b border-gray-100">{{ 'APP.FIELDS.CREATED' | translate }}</th>
+          <th class="px-4 h-10 text-[11px] font-black text-morsys-muted uppercase tracking-widest border-b border-morsys-border w-full min-w-[300px]">{{ 'APP.FIELDS.PRODUCT' | translate }}</th>
+          <th class="px-4 h-10 text-[11px] font-black text-morsys-muted uppercase tracking-widest border-b border-morsys-border text-right min-w-[80px]">{{ 'APP.FIELDS.QUANTITY' | translate }}</th>
+          <th class="px-4 h-10 text-[11px] font-black text-morsys-muted uppercase tracking-widest border-b border-morsys-border text-center min-w-[100px]">{{ 'APP.FIELDS.PRIORITY' | translate }}</th>
+          <th class="px-4 h-10 text-[11px] font-black text-morsys-muted uppercase tracking-widest border-b border-morsys-border text-center min-w-[120px]">{{ 'APP.FIELDS.LOT' | translate }}</th>
+          <th class="px-4 h-10 text-[11px] font-black text-morsys-muted uppercase tracking-widest border-b border-morsys-border min-w-[150px]">{{ 'APP.FIELDS.VENDOR' | translate }}</th>
+          <th class="px-4 h-10 text-[11px] font-black text-morsys-muted uppercase tracking-widest border-b border-morsys-border text-right min-w-[100px]">{{ 'APP.FIELDS.WEIGHT' | translate }}</th>
+          <th class="px-4 h-10 text-[11px] font-black text-morsys-muted uppercase tracking-widest border-b border-morsys-border min-w-[200px]">{{ 'APP.FIELDS.CUSTOMER' | translate }}</th>
+          <th class="px-4 h-10 text-[11px] font-black text-morsys-muted uppercase tracking-widest border-b border-morsys-border">{{ 'APP.FIELDS.ESTIMATED_DATE' | translate }}</th>
+          <th class="px-4 h-10 text-[11px] font-black text-morsys-muted uppercase tracking-widest border-b border-morsys-border text-center">{{ 'APP.FIELDS.STATUS' | translate }}</th>
+          <th class="px-4 h-10 text-[11px] font-black text-morsys-muted uppercase tracking-widest border-b border-morsys-border">{{ 'APP.FIELDS.CREATED' | translate }}</th>
           <!-- Sticky Action Header -->
-          <th class="sticky right-0 z-40 bg-gray-50/95 px-6 py-4 text-xs font-black text-gray-500 uppercase tracking-widest border-b border-gray-100 text-center shadow-[-2px_0_5px_-2px_rgba(0,0,0,0.05)]">
+          <th class="sticky right-0 z-40 bg-morsys-surface/95 px-4 h-10 text-[11px] font-black text-morsys-muted uppercase tracking-widest border-b border-morsys-border text-center shadow-[-2px_0_5px_-2px_rgba(0,0,0,0.3)]">
             {{ 'APP.FIELDS.ACTIONS' | translate }}
           </th>
         </tr>
       </thead>
       
-      <tbody class="divide-y divide-gray-50">
+      <tbody class="divide-y divide-morsys-border bg-morsys-surface">
         @for (order of orders(); track order.id) {
-          <tr class="hover:bg-gray-50/80 transition-colors group">
+          <tr class="even:bg-slate-50 odd:bg-white dark:even:bg-slate-800/30 dark:odd:bg-transparent hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors group h-12">
             <!-- Sticky ID Column -->
-            <td class="sticky left-0 z-20 bg-white group-hover:bg-gray-50/80 px-6 py-4 border-r border-gray-50 shadow-[4px_0_10px_-4px_rgba(0,0,0,0.05)]">
-              <span class="text-sm font-black text-gray-900 font-mono">{{ order.orderNumber }}</span>
+            <td class="sticky left-0 z-20 bg-inherit group-hover:bg-slate-100 dark:group-hover:bg-slate-700 px-4 border-r border-morsys-border/50 shadow-[4px_0_10px_-4px_rgba(0,0,0,0.1)] dark:shadow-[4px_0_10px_-4px_rgba(0,0,0,0.3)]">
+              <span class="text-sm font-black text-morsys-text font-mono">{{ order.orderNumber }}</span>
             </td>
-            <td class="px-6 py-4">
+            <td class="px-4">
               <div class="flex flex-col max-w-[280px] xl:max-w-md 2xl:max-w-xl">
-                <span class="text-sm font-bold text-gray-800 truncate" title="{{ order.productName }}">{{ order.productName }}</span>
+                <span class="text-sm font-bold text-morsys-text truncate" title="{{ order.productName }}">{{ order.productName }}</span>
               </div>
             </td>
-            <td class="px-6 py-4 text-center font-black text-sm text-gray-700">{{ order.quantity }}</td>
-            <td class="px-6 py-4 text-center">
-              <span class="px-2.5 py-1 rounded-md text-[10px] font-black uppercase tracking-tighter shadow-sm border"
+            <td class="px-4 data-grid-numeric font-bold text-sm text-morsys-text">{{ order.quantity }}</td>
+            <td class="px-4 text-center">
+              <span class="px-2.5 py-1 rounded-md text-[10px] font-black uppercase tracking-tighter border"
                     [ngClass]="{
-                      'bg-red-50 text-red-700 border-red-200': order.priority === 'High',
-                      'bg-blue-50 text-blue-700 border-blue-200': order.priority === 'Medium',
-                      'bg-gray-50 text-gray-500 border-gray-200': order.priority === 'Low'
+                      'bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/30': order.priority === 'High',
+                      'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/30': order.priority === 'Medium',
+                      'bg-slate-500/10 text-slate-600 dark:text-slate-300 border-slate-500/30 dark:border-slate-600': order.priority === 'Low'
                     }">
                 {{ order.priority }}
               </span>
             </td>
-            <td class="px-6 py-4 text-center text-sm text-gray-500 font-medium italic">{{ order.lotNumber || '---' }}</td>
-            <td class="px-6 py-4 text-sm text-gray-600 font-semibold uppercase">{{ order.vendor || '---' }}</td>
-            <td class="px-6 py-4 text-right text-sm font-bold text-gray-700">
+            <td class="px-4 text-center text-sm text-morsys-muted font-medium italic data-grid-numeric">{{ order.lotNumber || '---' }}</td>
+            <td class="px-4 text-sm text-morsys-text font-semibold uppercase">{{ order.vendor || '---' }}</td>
+            <td class="px-4 data-grid-numeric text-sm font-bold text-morsys-text">
               {{ order.weightKg ? (order.weightKg | number:'1.2-2') + ' kg' : '---' }}
             </td>
-            <td class="px-6 py-4 text-sm text-gray-600 font-medium">
+            <td class="px-4 text-sm text-morsys-text font-medium">
               <div class="max-w-[180px] xl:max-w-[280px] 2xl:max-w-[400px] truncate" title="{{ order.customerName }}">
                 {{ order.customerName || '---' }}
               </div>
             </td>
-            <td class="px-6 py-4 text-sm text-gray-500 font-medium">{{ (order.estimatedDeliveryDate | date:'shortDate') || '---' }}</td>
-            <td class="px-6 py-4 text-center">
-              <span class="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border shadow-sm"
+            <td class="px-4 text-sm text-morsys-muted font-medium">{{ (order.estimatedDeliveryDate | date:'shortDate') || '---' }}</td>
+            <td class="px-4 text-center">
+              <span class="px-3 py-1 rounded-sm text-[10px] font-black uppercase tracking-widest border"
                     [ngClass]="{
-                      'bg-emerald-50 text-emerald-700 border-emerald-100': order.status === 'Created',
-                      'bg-blue-50 text-blue-700 border-blue-100': order.status === 'InProgress',
-                      'bg-gray-50 text-gray-700 border-gray-100': order.status === 'Completed'
+                      'bg-slate-500/10 text-slate-600 dark:text-slate-300 border-slate-400 dark:border-slate-500': order.status === 'Created',
+                      'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30': order.status === 'InProgress',
+                      'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30': order.status === 'Completed'
                     }">
                 {{ order.status }}
               </span>
             </td>
-            <td class="px-6 py-4 text-sm text-gray-400 font-medium">{{ order.createdAt | date:'short' }}</td>
+            <td class="px-4 text-xs font-mono text-morsys-muted font-medium">{{ order.createdAt | date:'short' }}</td>
             <!-- Sticky Actions Column -->
-            <td class="sticky right-0 z-20 bg-white group-hover:bg-gray-50/80 px-6 py-4 border-l border-gray-50 text-center shadow-[-4px_0_10px_-4px_rgba(0,0,0,0.05)]">
+            <td class="sticky right-0 z-20 bg-inherit group-hover:bg-slate-100 dark:group-hover:bg-slate-700 px-4 border-l border-morsys-border/50 text-center shadow-[-4px_0_10px_-4px_rgba(0,0,0,0.1)] dark:shadow-[-4px_0_10px_-4px_rgba(0,0,0,0.3)]">
               <div class="flex items-center justify-center gap-2">
                 @if (order.status === 'Created') {
                   <button (click)="openReceiveModal(order.id)" 
-                          class="px-4 py-1.5 bg-aquamarine/20 text-aquamarine-darkest hover:bg-aquamarine text-xs font-black rounded-lg transition-all active:scale-95 uppercase tracking-widest whitespace-nowrap">
+                          class="px-3 py-1 bg-transparent border border-morsys-muted text-morsys-text hover:bg-morsys-muted hover:text-white dark:hover:text-slate-900 text-[10px] font-black rounded-lg transition-all active:scale-95 uppercase tracking-widest whitespace-nowrap">
                     {{ 'APP.ACTIONS.RECEIVE' | translate }}
                   </button>
                 } @else if (order.status === 'InProgress') {
                   <button (click)="openHistoryModal(order)"
-                          class="p-2 border-2 border-gray-100 text-gray-400 hover:text-blue-600 hover:border-blue-100 rounded-lg transition-all active:scale-95 shadow-sm bg-white"
+                          class="p-1.5 border border-morsys-border text-morsys-muted hover:text-blue-500 hover:border-blue-500/50 rounded transition-all active:scale-95 bg-morsys-surface"
                           title="Ver Historial">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                   </button>
                   <button (click)="finalizeOrder(order)"
-                          class="px-4 py-1.5 bg-indigo-600 text-white hover:bg-indigo-700 text-xs font-black rounded-lg transition-all active:scale-95 uppercase tracking-widest whitespace-nowrap shadow-md shadow-indigo-200 border border-indigo-500">
+                          class="px-3 py-1 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500 hover:text-white border border-emerald-500/50 text-[10px] font-black rounded-lg transition-all active:scale-95 uppercase tracking-widest whitespace-nowrap">
                     ✅ {{ 'APP.ACTIONS.FINISH' | translate }}
                   </button>
                 } @else {
                   <button (click)="openHistoryModal(order)"
-                          class="px-4 py-1.5 border-2 border-gray-100 text-gray-500 hover:border-gray-900 hover:text-gray-900 text-xs font-black rounded-lg transition-all active:scale-95 uppercase tracking-widest whitespace-nowrap mt-1">
+                          class="px-3 py-1 border border-morsys-border text-morsys-muted hover:border-morsys-text hover:text-morsys-text text-[10px] font-black rounded-lg transition-all active:scale-95 uppercase tracking-widest whitespace-nowrap">
                     {{ 'APP.ACTIONS.DETAILS' | translate }}
                   </button>
                 }
@@ -129,8 +129,8 @@
           <tr>
             <td colspan="12" class="px-6 py-20 text-center">
               <div class="flex flex-col items-center gap-4">
-                <div class="p-6 bg-gray-50 rounded-full grayscale opacity-50">📦</div>
-                <p class="text-gray-400 font-bold uppercase tracking-widest text-xs">{{ 'APP.NO_ORDERS' | translate }}</p>
+                <div class="p-6 bg-slate-100 dark:bg-slate-800 rounded-full grayscale opacity-50">📦</div>
+                <p class="text-morsys-muted font-bold uppercase tracking-widest text-xs">{{ 'APP.NO_ORDERS' | translate }}</p>
                 <button class="btn btn--outline" (click)="createRandomOrder()">Generar Random</button>
               </div>
             </td>
@@ -140,13 +140,13 @@
     </table>
   </div>
 
-  <!-- Professional Pagination Footer (Integrated into table relative shell) -->
-  <div class="px-6 py-4 bg-gray-50/50 border-t border-gray-100 flex flex-col sm:flex-row justify-between items-center gap-4 z-50">
+  <!-- Professional Pagination Footer -->
+  <div class="px-6 py-3 bg-morsys-surface border-t border-slate-700 flex flex-col sm:flex-row justify-between items-center gap-4 z-50">
     <div class="flex items-center gap-4">
       <div class="flex items-center gap-2">
-        <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Mostrar:</label>
+        <label class="text-[10px] font-black text-slate-500 uppercase tracking-widest">Mostrar:</label>
         <select (change)="changePageSize($event)" [value]="take()"
-                class="bg-white border border-gray-200 rounded-lg px-3 py-1 text-sm font-bold text-gray-700 focus:outline-none focus:ring-1 focus:ring-morsys-red/30 cursor-pointer shadow-sm">
+                class="bg-slate-800 border border-slate-600 rounded px-2 py-1 text-sm font-bold text-slate-300 focus:outline-none focus:ring-1 focus:ring-morsys-primary cursor-pointer shadow-sm">
           <option [value]="5">5</option>
           <option [value]="10">10</option>
           <option [value]="20">20</option>
@@ -154,30 +154,30 @@
           <option [value]="100">100</option>
         </select>
       </div>
-      <span class="text-xs font-bold text-gray-500 tracking-tight">Mostrando <span class="text-gray-900">{{ orders().length }}</span> de <span class="text-gray-900">{{ totalOrders() }}</span> registros</span>
+      <span class="text-xs font-bold text-slate-500 tracking-tight">Mostrando <span class="text-slate-300">{{ orders().length }}</span> de <span class="text-slate-300">{{ totalOrders() }}</span> registros</span>
     </div>
     
-    <div class="flex items-center gap-3">
+    <div class="flex items-center gap-2">
       <button [disabled]="!hasPrevPage()" (click)="prevPage()" 
-              class="p-2 rounded-lg bg-white border border-gray-200 text-gray-400 hover:text-morsys-red hover:border-morsys-red/30 disabled:opacity-30 disabled:hover:border-gray-200 disabled:hover:text-gray-400 transition-all shadow-sm active:scale-95">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+              class="p-1.5 rounded bg-slate-800 border border-slate-600 text-slate-400 hover:text-morsys-primary hover:border-morsys-primary disabled:opacity-30 disabled:hover:border-slate-600 disabled:hover:text-slate-400 transition-all">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
       </button>
-      <div class="px-4 py-2 bg-white border border-gray-200 rounded-lg text-xs font-black text-gray-600 uppercase tracking-widest min-w-[120px] text-center shadow-sm">
+      <div class="px-3 py-1.5 bg-slate-800 border border-slate-600 rounded text-xs font-black text-slate-400 uppercase tracking-widest min-w-[100px] text-center">
         Pág. {{ currentPage() }} / {{ totalPages() || 1 }}
       </div>
       <button [disabled]="!hasNextPage()" (click)="nextPage()" 
-              class="p-2 rounded-lg bg-white border border-gray-200 text-gray-400 hover:text-morsys-red hover:border-morsys-red/30 disabled:opacity-30 disabled:hover:border-gray-200 disabled:hover:text-gray-400 transition-all shadow-sm active:scale-95">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+              class="p-1.5 rounded bg-slate-800 border border-slate-600 text-slate-400 hover:text-morsys-primary hover:border-morsys-primary disabled:opacity-30 disabled:hover:border-slate-600 disabled:hover:text-slate-400 transition-all">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
       </button>
     </div>
   </div>
 
   <!-- Table Loading Overlay -->
   @if (loadingService.isLoading()) {
-    <div class="absolute inset-0 bg-white/60 backdrop-blur-[1px] flex items-center justify-center z-[60]">
-      <div class="flex flex-col items-center gap-3 bg-white/80 p-6 rounded-2xl shadow-xl border border-white">
-        <div class="w-12 h-12 border-[3px] border-morsys-red/10 border-t-morsys-red rounded-full animate-spin"></div>
-        <span class="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] animate-pulse">Sincronizando...</span>
+    <div class="absolute inset-0 bg-morsys-bg/80 backdrop-blur-sm flex items-center justify-center z-[60]">
+      <div class="flex flex-col items-center gap-3 bg-morsys-surface p-6 rounded-lg shadow-2xl border border-slate-600">
+        <div class="w-10 h-10 border-[3px] border-morsys-primary/20 border-t-morsys-primary rounded-full animate-spin"></div>
+        <span class="text-[10px] font-black text-morsys-primary uppercase tracking-[0.2em] animate-pulse">Procesando...</span>
       </div>
     </div>
   }
