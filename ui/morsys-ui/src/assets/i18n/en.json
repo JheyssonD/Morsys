@@ -24,6 +24,12 @@
       "STATUS": "Status",
       "CREATED": "Created",
       "ACTIONS": "Actions"
+    },
+    "ACTIONS": {
+      "RECEIVE": "Receive",
+      "FINISH": "Finalize",
+      "DETAILS": "Details",
+      "HISTORY": "History"
     }
   },
   "CREATE": {
@@ -37,7 +43,7 @@
     "TITLE": "Receive Order",
     "LOCATION_CODE": "Location Code",
     "PLACEHOLDER": "Ex: A1, B1...",
-    "NEW_LOCATION_WARNING": "¡A new location will be created automatically!",
+    "NEW_LOCATION_WARNING": "A new location will be created automatically!",
     "CANCEL": "Cancel",
     "CONFIRM": "Confirm Reception",
     "PROCESSING": "Processing...",
