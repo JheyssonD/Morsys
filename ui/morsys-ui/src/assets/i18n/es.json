@@ -30,6 +30,16 @@
         "PAGE": "Pág. {{current}} / {{total}}"
       }
     },
+    "STATUS": {
+      "Created": "Creada",
+      "InProgress": "En Progreso",
+      "Completed": "Completada"
+    },
+    "PRIORITY": {
+      "Low": "Baja",
+      "Medium": "Media",
+      "High": "Alta"
+    },
     "ACTIONS": {
       "RECEIVE": "Recibir",
       "FINISH": "Finalizar",

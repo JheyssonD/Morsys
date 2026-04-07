@@ -25,6 +25,16 @@
       "CREATED": "Created",
       "ACTIONS": "Actions"
     },
+    "STATUS": {
+      "Created": "Created",
+      "InProgress": "In Progress",
+      "Completed": "Completed"
+    },
+    "PRIORITY": {
+      "Low": "Low",
+      "Medium": "Medium",
+      "High": "High"
+    },
     "ACTIONS": {
       "RECEIVE": "Receive",
       "FINISH": "Finalize",

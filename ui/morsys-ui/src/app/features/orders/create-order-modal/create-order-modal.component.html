@@ -52,7 +52,7 @@
               <label class="form-label">{{ 'APP.FIELDS.PRIORITY' | translate }}</label>
               <select formControlName="priority" class="form-select uppercase text-center">
                 @for (p of priorities; track p) {
-                  <option [value]="p">{{ p }}</option>
+                  <option [value]="p">{{ 'APP.PRIORITY.' + p | translate }}</option>
                 }
               </select>
             </div>

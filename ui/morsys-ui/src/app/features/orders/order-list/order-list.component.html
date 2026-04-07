@@ -70,7 +70,7 @@
                       'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/30': order.priority === 'Medium',
                       'bg-morsys-border/60 text-morsys-muted border-morsys-border': order.priority === 'Low'
                     }">
-                {{ order.priority }}
+                {{ 'APP.PRIORITY.' + order.priority | translate }}
               </span>
             </td>
             <td class="px-4 text-center text-sm text-morsys-muted font-medium italic data-grid-numeric">{{ order.lotNumber || '---' }}</td>
@@ -90,7 +90,7 @@
                       'badge--inprogress': order.status === 'InProgress',
                       'badge--completed': order.status === 'Completed'
                     }" class="badge">
-                {{ order.status }}
+                {{ 'APP.STATUS.' + order.status | translate }}
               </span>
             </td>
             <td class="px-4 text-xs font-mono text-morsys-muted font-medium">{{ order.createdAt | date:'short' }}</td>
@@ -196,7 +196,7 @@
                 'badge--inprogress': order.status === 'InProgress',
                 'badge--completed': order.status === 'Completed'
               }" class="badge">
-          {{ order.status }}
+          {{ 'APP.STATUS.' + order.status | translate }}
         </span>
       </div>
 
@@ -220,7 +220,7 @@
                   'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/30': order.priority === 'Medium',
                   'badge--created': order.priority === 'Low'
                 }">
-            {{ order.priority }}
+            {{ 'APP.PRIORITY.' + order.priority | translate }}
           </span>
         </div>
         <div>
