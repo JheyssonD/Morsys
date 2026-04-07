@@ -64,8 +64,15 @@ cd tests/Morsys.Tests.Integration
 dotnet test
 ```
 
-### Frontend (Vitest)
+### Frontend (Unit / Vitest)
 ```bash
 cd ui/morsys-ui
 npm run test
 ```
+
+### Visual & Acceptance Testing (Browser)
+To visually test the application, layouts, and data interactions directly in a browser:
+1. Ensure the backend and frontend are running (via Docker or locally).
+2. Open your preferred browser and navigate to `http://localhost:4200`.
+3. Open the **Developer Tools (F12)** to test responsiveness (e.g., 1080p, 2K) and track XHR Network requests to the `/api/*` endpoints.
+4. **Locales**: Use the Language Switcher in the top header to instantly verify i18n translations across the components.

@@ -61,8 +61,8 @@
               <span class="text-sm font-black text-gray-900 font-mono">{{ order.orderNumber }}</span>
             </td>
             <td class="px-6 py-4">
-              <div class="flex flex-col">
-                <span class="text-sm font-bold text-gray-800">{{ order.productName }}</span>
+              <div class="flex flex-col max-w-[280px] xl:max-w-md 2xl:max-w-xl">
+                <span class="text-sm font-bold text-gray-800 truncate" title="{{ order.productName }}">{{ order.productName }}</span>
               </div>
             </td>
             <td class="px-6 py-4 text-center font-black text-sm text-gray-700">{{ order.quantity }}</td>
@@ -81,7 +81,11 @@
             <td class="px-6 py-4 text-right text-sm font-bold text-gray-700">
               {{ order.weightKg ? (order.weightKg | number:'1.2-2') + ' kg' : '---' }}
             </td>
-            <td class="px-6 py-4 text-sm text-gray-600 font-medium">{{ order.customerName || '---' }}</td>
+            <td class="px-6 py-4 text-sm text-gray-600 font-medium">
+              <div class="max-w-[180px] xl:max-w-[280px] 2xl:max-w-[400px] truncate" title="{{ order.customerName }}">
+                {{ order.customerName || '---' }}
+              </div>
+            </td>
             <td class="px-6 py-4 text-sm text-gray-500 font-medium">{{ (order.estimatedDeliveryDate | date:'shortDate') || '---' }}</td>
             <td class="px-6 py-4 text-center">
               <span class="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border shadow-sm"
