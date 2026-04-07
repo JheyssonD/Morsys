@@ -26,6 +26,17 @@ The easiest way to run the entire stack (SQL Server, Backend API, and Angular UI
 
 ---
 
+## 🔒 Authentication (JWT)
+
+The MORSYS platform is secured using ASP.NET Core Identity with JWT Bearer authentication. All application endpoints (Orders, Locations) are protected.
+
+On application startup, the database automatically seeds role structures and test accounts. 
+You can log into the MVP portal using the following default administrator credentials:
+- **Email**: `admin@morsys.com`
+- **Password**: `Admin@Morsys2024!`
+
+---
+
 ## 💻 Local Development
 
 If you prefer to run the components independently for development:

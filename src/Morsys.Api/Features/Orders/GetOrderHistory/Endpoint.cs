@@ -6,7 +6,7 @@ public static class Endpoint
     {
         app.MapGet("/api/orders/{orderId:guid}/history", async (Guid orderId, GetOrderHistoryHandler handler, CancellationToken ct) =>
         {
-            try 
+            try
             {
                 var history = await handler.HandleAsync(orderId, ct);
                 return Results.Ok(history);
@@ -17,6 +17,7 @@ public static class Endpoint
             }
         })
         .WithName("GetOrderHistory")
-        .WithTags("Orders");
+        .WithTags("Orders")
+        .RequireAuthorization();
     }
 }

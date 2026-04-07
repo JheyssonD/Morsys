@@ -19,6 +19,7 @@ public static class Endpoint
             return Results.Created($"/api/orders/{result.Id}", result);
         })
         .WithName("CreateOrder")
-        .WithTags("Orders");
+        .WithTags("Orders")
+        .RequireAuthorization();
     }
 }

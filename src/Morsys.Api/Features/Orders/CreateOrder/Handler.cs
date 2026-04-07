@@ -17,18 +17,13 @@ public class CreateOrderValidator : AbstractValidator<CreateOrderRequest>
     }
 }
 
-public class CreateOrderHandler
+public class CreateOrderHandler(MorsysDbContext context, IHttpContextAccessor httpContextAccessor)
 {
-    private readonly MorsysDbContext _context;
-
-    public CreateOrderHandler(MorsysDbContext context)
-    {
-        _context = context;
-    }
-
     public async Task<CreateOrderResponse> HandleAsync(CreateOrderRequest request, CancellationToken cancellationToken)
     {
-        await using var transaction = await _context.Database.BeginTransactionAsync(cancellationToken);
+        var actor = httpContextAccessor.HttpContext?.User?.Identity?.Name ?? "System";
+
+        await using var transaction = await context.Database.BeginTransactionAsync(cancellationToken);
 
         var order = new Order
         {
@@ -46,19 +41,19 @@ public class CreateOrderHandler
             CreatedAt = DateTime.UtcNow
         };
 
-        _context.Orders.Add(order);
+        context.Orders.Add(order);
 
-        var orderEvent = new OrderEvent
+        context.OrderEvents.Add(new OrderEvent
         {
             OrderId = order.Id,
             EventType = "Created",
             Description = $"Manual order created for {request.CustomerName ?? "Generic Customer"}.",
             OccurredAt = DateTime.UtcNow,
-            Metadata = "{ \"source\": \"api\", \"mode\": \"manual\" }"
-        };
-        _context.OrderEvents.Add(orderEvent);
+            Metadata = "{ \"source\": \"api\", \"mode\": \"manual\" }",
+            Actor = actor
+        });
 
-        await _context.SaveChangesAsync(cancellationToken);
+        await context.SaveChangesAsync(cancellationToken);
         await transaction.CommitAsync(cancellationToken);
 
         return new CreateOrderResponse(order.Id);

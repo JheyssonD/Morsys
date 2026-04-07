@@ -10,6 +10,7 @@ public static class Endpoint
             return Results.Ok();
         })
         .WithName("FinalizeOrder")
-        .WithOpenApi();
+        .WithTags("Orders")
+        .RequireAuthorization();
     }
 }

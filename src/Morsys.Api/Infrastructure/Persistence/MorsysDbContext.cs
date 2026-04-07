@@ -1,9 +1,11 @@
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Morsys.Api.Infrastructure.Persistence.Entities;
 
 namespace Morsys.Api.Infrastructure.Persistence;
 
-public class MorsysDbContext(DbContextOptions<MorsysDbContext> options) : DbContext(options)
+public class MorsysDbContext(DbContextOptions<MorsysDbContext> options) : IdentityDbContext<IdentityUser>(options)
 {
     public DbSet<Order> Orders => Set<Order>();
     public DbSet<Location> Locations => Set<Location>();
@@ -11,6 +13,8 @@ public class MorsysDbContext(DbContextOptions<MorsysDbContext> options) : DbCont
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        base.OnModelCreating(modelBuilder); // Required for Identity tables
+
         modelBuilder.Entity<Location>(entity =>
         {
             entity.HasKey(l => l.Id);
@@ -53,8 +57,11 @@ public class MorsysDbContext(DbContextOptions<MorsysDbContext> options) : DbCont
             entity.HasKey(e => e.Id);
             entity.Property(e => e.EventType).IsRequired().HasMaxLength(100);
             entity.Property(e => e.Description).IsRequired().HasMaxLength(500);
+            entity.Property(e => e.Actor).HasMaxLength(256);
 
             entity.HasIndex(e => e.OrderId).HasDatabaseName("IX_OrderEvents_OrderId");
         });
     }
 }
+
+

@@ -10,6 +10,7 @@ public static class Endpoint
             return Results.Ok(result);
         })
         .WithName("GetLocations")
-        .WithTags("Locations");
+        .WithTags("Locations")
+        .RequireAuthorization();
     }
 }
