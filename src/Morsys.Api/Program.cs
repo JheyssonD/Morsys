@@ -16,6 +16,11 @@ builder.Services.AddOpenApi();
 builder.Services.AddDbContext<MorsysDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
+builder.Services.ConfigureHttpJsonOptions(options =>
+{
+    options.SerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter());
+});
+
 builder.Services.AddLocalization();
 
 builder.Services.AddScoped<IValidator<ReceiveOrderRequest>, ReceiveOrderValidator>();

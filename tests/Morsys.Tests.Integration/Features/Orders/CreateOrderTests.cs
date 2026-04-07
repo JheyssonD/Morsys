@@ -40,4 +40,30 @@ public class CreateOrderTests : IClassFixture<MorsysApiFactory>
         Assert.NotNull(result);
         Assert.NotEqual(Guid.Empty, result.Id);
     }
+
+    [Fact]
+    public async Task CreateOrder_WithRandomGeneratorPayload_ShouldParseEnumAndReturnCreated()
+    {
+        // Arrange: Mimics the exact Angular UI Random Order payload using String Enum
+        var payload = new
+        {
+            productName = "Bujías Set Test",
+            quantity = 65,
+            priority = "Medium",
+            vendor = "Siemens Logistics",
+            lotNumber = "LOT-5809",
+            customerName = "Cliente Demo VIP",
+            weightKg = 35.91
+            // Intentionally missing EstimatedDeliveryDate
+        };
+
+        // Act
+        var response = await _client.PostAsJsonAsync("/api/orders", payload);
+
+        // Assert
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+        var result = await response.Content.ReadFromJsonAsync<CreateOrderResponse>();
+        Assert.NotNull(result);
+        Assert.NotEqual(Guid.Empty, result.Id);
+    }
 }

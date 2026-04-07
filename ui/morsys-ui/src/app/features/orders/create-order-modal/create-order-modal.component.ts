@@ -45,7 +45,22 @@ export class CreateOrderModalComponent {
         this.isSubmitting.set(false);
       },
       error: (err) => {
-        this.errorMessage.set(err.error?.message || 'Error creating order');
+        let errorMsg = err.error?.message || 'Error creating order';
+        
+        // Custom FluentValidation returns 'details' array
+        if (err.error?.details && Array.isArray(err.error.details) && err.error.details.length > 0) {
+          errorMsg = err.error.details[0];
+        } 
+        // ASP.NET Minimal API binding returns 'errors' dictionary
+        else if (err.error?.errors && typeof err.error.errors === 'object') {
+          const keys = Object.keys(err.error.errors);
+          if (keys.length > 0) {
+            const firstError = err.error.errors[keys[0]];
+            errorMsg = Array.isArray(firstError) ? firstError[0] : firstError;
+          }
+        }
+        
+        this.errorMessage.set(errorMsg);
         this.isSubmitting.set(false);
       }
     });

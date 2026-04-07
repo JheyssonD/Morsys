@@ -37,7 +37,7 @@
       "HISTORY": "Ver Historial"
     }
   },
-  "RECEIVE_MODAL": {
+  "CREATE": {
     "TITLE": "Nueva Orden Manual",
     "SAVE": "Guardar Orden",
     "CANCEL": "Cancelar",
