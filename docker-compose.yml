@@ -28,6 +28,8 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Production
       ASPNETCORE_URLS: http://+:8080
+      # Prefer Jwt__Key from .env; falls back to appsettings demo key if unset
+      Jwt__Key: "${Jwt__Key:-Morsys@SuperSecretKey2024!ForJwtSigning-AtLeast32Chars}"
       ConnectionStrings__DefaultConnection: >
         Server=sql-server,1433;Database=MorsysDb;User Id=sa;
         Password=${MSSQL_SA_PASSWORD:-Morsys@Dev2024!};

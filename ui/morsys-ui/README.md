@@ -1,35 +1,46 @@
 # Morsys UI
 
-This frontend aligns with Angular 22 best practices: Fully standalone (`No NgModules`), modern Reactivity (`Signals`), Mobile-First BEM SCSS `styles`, and uses `Vitest` for the testing layer.
+Angular **21** frontend for MORSYS: standalone components (no NgModules), Signals, Tailwind + BEM-friendly SCSS, ngx-translate (ES/EN), and Vitest.
 
-## 🚀 How to Run Locally
+## Prerequisites
 
-1. **Install Dependencies:**
-   Ensure Node 22+ is installed, then run:
-   ```bash
-   npm install
-   ```
-2. **Start the Development Server:**
-   ```bash
-   npm start
-   ```
-   Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+- Node.js **22+**
+- Running MORSYS API (Docker Compose or `dotnet run` in `src/Morsys.Api`)
 
-## 🔗 Proxy Configuration
-For local development, API requests should proxy to your local `.NET 10 API`. 
-If you use `docker-compose` at the root directory, `localhost:4200/api/*` routing works via the reverse proxy Nginx container rules!
+## Run locally
 
-## 🧪 Testing
-
-This project uses **Vitest** for incredibly fast component testing with a Jasmine-layer syntax interface (`describe`, `it`, `vi.fn()`, `vi.spyOn`).
 ```bash
+npm install
+npm start
+```
+
+Open http://localhost:4200/
+
+`proxy.conf.json` forwards `/api/*` to `http://localhost:5161` (API http launch profile).
+
+## Build & test
+
+```bash
+npm run build
 npm run test
 ```
 
-## 🐋 How to Deploy
-The application runs behind a clean `nginx:alpine` multi-stage container when deployed via Docker.
-1. Form the root of the repository:
-   ```bash
-   docker-compose up -d morsys-ui
-   ```
-2. The UI will hit localhost `http://localhost:4200` directly exposed by docker networking.
+## Docker
+
+From the repository root:
+
+```bash
+docker compose up -d --build
+```
+
+UI: http://localhost:4200 — Nginx proxies `/api/*` to the API container.
+
+## Demo login
+
+Seeded by the API (local/demo only):
+
+| Role | Email | Password |
+|------|-------|----------|
+| Admin | `admin@morsys.com` | `Admin@Morsys2024!` |
+| Supervisor | `sup@morsys.com` | `Sup@Morsys2024!` |
+| Operator | `op@morsys.com` | `Op@Morsys2024!` |

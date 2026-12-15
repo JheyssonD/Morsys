@@ -22,10 +22,16 @@ yarn-error.log*
 # Docker
 .dockerignore
 
+# Local secrets (use .env.example as a template)
+.env
+.env.local
+.env.*.local
+
 # OS
 Thumbs.db
 Desktop.ini
 .DS_Store
+
 
 # Antigravity / Brain
 .gemini/

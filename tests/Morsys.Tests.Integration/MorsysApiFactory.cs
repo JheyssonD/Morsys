@@ -50,8 +50,11 @@ public class MorsysApiFactory : WebApplicationFactory<Program>
             var descriptor = services.SingleOrDefault(d => d.ServiceType == typeof(DbContextOptions<MorsysDbContext>));
             if (descriptor != null) services.Remove(descriptor);
 
+            var connectionString = Environment.GetEnvironmentVariable("MORSYS_TEST_CONNECTION")
+                ?? "Server=localhost,14333;Database=MorsysDb_Test;User Id=sa;Password=Morsys@Dev2024!;TrustServerCertificate=True;";
+
             services.AddDbContext<MorsysDbContext>(options =>
-                options.UseSqlServer("Server=localhost,14333;Database=MorsysDb_Test;User Id=sa;Password=Morsys@Dev2024!;TrustServerCertificate=True;"));
+                options.UseSqlServer(connectionString));
 
             // Ensure DB schema is created with latest migrations exactly once
             var sp = services.BuildServiceProvider();

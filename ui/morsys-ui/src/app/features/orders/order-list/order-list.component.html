@@ -25,45 +25,61 @@
 }
 
 <!-- ══════════════════════════════════════════════════════════ -->
-<!-- DESKTOP / TABLET: High-Density Table (sm and above)       -->
+<!-- DESKTOP: High-Density Table (lg and above)                -->
 <!-- ══════════════════════════════════════════════════════════ -->
-<div class="hidden sm:flex bg-morsys-surface rounded-lg shadow-xl border border-morsys-border flex-col relative overflow-hidden h-[calc(100vh-280px)]">
+<div class="hidden lg:flex bg-morsys-surface rounded-lg shadow-xl border border-morsys-border flex-col relative overflow-hidden h-[calc(100vh-280px)]">
 
   <!-- Horizontal & Vertical Scroll Area -->
   <div class="flex-1 overflow-auto">
-    <table class="w-full text-left border-separate border-spacing-0 min-w-[1200px]">
-      <thead class="sticky top-0 z-30 bg-morsys-surface/95 backdrop-blur-md">
+    <table class="w-full text-left border-separate border-spacing-0 table-fixed min-w-[1100px]">
+      <colgroup>
+        <col class="w-[150px]" />
+        <col class="w-[220px]" />
+        <col class="w-[70px]" />
+        <col class="w-[100px]" />
+        <col class="w-[120px]" />
+        <col class="w-[140px]" />
+        <col class="w-[90px]" />
+        <col class="w-[160px]" />
+        <col class="w-[110px]" />
+        <col class="w-[110px]" />
+        <col class="w-[130px]" />
+        <col class="w-[160px]" />
+      </colgroup>
+      <thead class="sticky top-0 z-30">
         <tr>
-          <th class="sticky left-0 z-40 bg-morsys-surface/95 px-4 h-10 text-[11px] font-black text-morsys-muted uppercase tracking-widest border-b border-morsys-border shadow-[2px_0_5px_-2px_rgba(0,0,0,0.15)]">
+          <th class="sticky left-0 z-40 bg-morsys-surface px-3 h-10 text-[11px] font-black text-morsys-muted uppercase tracking-widest border-b border-r border-morsys-border shadow-[4px_0_8px_-4px_rgba(0,0,0,0.25)]">
             {{ 'APP.FIELDS.ORDER_NUMBER' | translate }}
           </th>
-          <th class="px-4 h-10 text-[11px] font-black text-morsys-muted uppercase tracking-widest border-b border-morsys-border w-full min-w-[300px]">{{ 'APP.FIELDS.PRODUCT' | translate }}</th>
-          <th class="px-4 h-10 text-[11px] font-black text-morsys-muted uppercase tracking-widest border-b border-morsys-border text-right min-w-[80px]">{{ 'APP.FIELDS.QUANTITY' | translate }}</th>
-          <th class="px-4 h-10 text-[11px] font-black text-morsys-muted uppercase tracking-widest border-b border-morsys-border text-center min-w-[100px]">{{ 'APP.FIELDS.PRIORITY' | translate }}</th>
-          <th class="px-4 h-10 text-[11px] font-black text-morsys-muted uppercase tracking-widest border-b border-morsys-border text-center min-w-[120px]">{{ 'APP.FIELDS.LOT' | translate }}</th>
-          <th class="px-4 h-10 text-[11px] font-black text-morsys-muted uppercase tracking-widest border-b border-morsys-border min-w-[150px]">{{ 'APP.FIELDS.VENDOR' | translate }}</th>
-          <th class="px-4 h-10 text-[11px] font-black text-morsys-muted uppercase tracking-widest border-b border-morsys-border text-right min-w-[100px]">{{ 'APP.FIELDS.WEIGHT' | translate }}</th>
-          <th class="px-4 h-10 text-[11px] font-black text-morsys-muted uppercase tracking-widest border-b border-morsys-border min-w-[200px]">{{ 'APP.FIELDS.CUSTOMER' | translate }}</th>
-          <th class="px-4 h-10 text-[11px] font-black text-morsys-muted uppercase tracking-widest border-b border-morsys-border">{{ 'APP.FIELDS.ESTIMATED_DATE' | translate }}</th>
-          <th class="px-4 h-10 text-[11px] font-black text-morsys-muted uppercase tracking-widest border-b border-morsys-border text-center">{{ 'APP.FIELDS.STATUS' | translate }}</th>
-          <th class="px-4 h-10 text-[11px] font-black text-morsys-muted uppercase tracking-widest border-b border-morsys-border">{{ 'APP.FIELDS.CREATED' | translate }}</th>
-          <th class="sticky right-0 z-40 bg-morsys-surface/95 px-4 h-10 text-[11px] font-black text-morsys-muted uppercase tracking-widest border-b border-morsys-border text-center shadow-[-2px_0_5px_-2px_rgba(0,0,0,0.15)]">
+          <th class="px-3 h-10 text-[11px] font-black text-morsys-muted uppercase tracking-widest border-b border-morsys-border bg-morsys-surface">{{ 'APP.FIELDS.PRODUCT' | translate }}</th>
+          <th class="px-3 h-10 text-[11px] font-black text-morsys-muted uppercase tracking-widest border-b border-morsys-border text-right bg-morsys-surface">{{ 'APP.FIELDS.QUANTITY' | translate }}</th>
+          <th class="px-3 h-10 text-[11px] font-black text-morsys-muted uppercase tracking-widest border-b border-morsys-border text-center bg-morsys-surface">{{ 'APP.FIELDS.PRIORITY' | translate }}</th>
+          <th class="px-3 h-10 text-[11px] font-black text-morsys-muted uppercase tracking-widest border-b border-morsys-border text-center bg-morsys-surface">{{ 'APP.FIELDS.LOT' | translate }}</th>
+          <th class="px-3 h-10 text-[11px] font-black text-morsys-muted uppercase tracking-widest border-b border-morsys-border bg-morsys-surface">{{ 'APP.FIELDS.VENDOR' | translate }}</th>
+          <th class="px-3 h-10 text-[11px] font-black text-morsys-muted uppercase tracking-widest border-b border-morsys-border text-right bg-morsys-surface">{{ 'APP.FIELDS.WEIGHT' | translate }}</th>
+          <th class="px-3 h-10 text-[11px] font-black text-morsys-muted uppercase tracking-widest border-b border-morsys-border bg-morsys-surface">{{ 'APP.FIELDS.CUSTOMER' | translate }}</th>
+          <th class="px-3 h-10 text-[11px] font-black text-morsys-muted uppercase tracking-widest border-b border-morsys-border bg-morsys-surface">{{ 'APP.FIELDS.ESTIMATED_DATE' | translate }}</th>
+          <th class="px-3 h-10 text-[11px] font-black text-morsys-muted uppercase tracking-widest border-b border-morsys-border text-center bg-morsys-surface">{{ 'APP.FIELDS.STATUS' | translate }}</th>
+          <th class="px-3 h-10 text-[11px] font-black text-morsys-muted uppercase tracking-widest border-b border-morsys-border bg-morsys-surface">{{ 'APP.FIELDS.CREATED' | translate }}</th>
+          <th class="sticky right-0 z-40 bg-morsys-surface px-3 h-10 text-[11px] font-black text-morsys-muted uppercase tracking-widest border-b border-l border-morsys-border text-center shadow-[-4px_0_8px_-4px_rgba(0,0,0,0.25)]">
             {{ 'APP.FIELDS.ACTIONS' | translate }}
           </th>
         </tr>
       </thead>
 
-      <tbody class="divide-y divide-morsys-border bg-morsys-surface">
+      <tbody class="divide-y divide-morsys-border">
         @for (order of orders(); track order.id) {
-          <tr class="even:bg-slate-50 odd:bg-white dark:even:bg-slate-800/30 dark:odd:bg-transparent hover:bg-slate-100 dark:hover:bg-slate-700/50 transition-colors group h-12">
-            <td class="sticky left-0 z-20 bg-inherit group-hover:bg-slate-100 dark:group-hover:bg-slate-700/50 px-4 border-r border-morsys-border/50 shadow-[4px_0_10px_-4px_rgba(0,0,0,0.08)]">
-              <span class="text-sm font-black text-morsys-text font-mono">{{ order.orderNumber }}</span>
+          <tr class="group h-12 odd:bg-white even:bg-slate-50 dark:odd:bg-morsys-surface dark:even:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-700/70 transition-colors">
+            <td class="sticky left-0 z-20 px-3 border-r border-morsys-border/50 shadow-[4px_0_8px_-4px_rgba(0,0,0,0.2)]
+                       bg-white group-even:bg-slate-50 group-hover:bg-slate-100
+                       dark:bg-morsys-surface dark:group-even:bg-slate-800 dark:group-hover:bg-slate-700">
+              <span class="text-sm font-black text-morsys-text font-mono truncate block" title="{{ order.orderNumber }}">{{ order.orderNumber }}</span>
             </td>
-            <td class="px-4">
-              <span class="text-sm font-bold text-morsys-text truncate block max-w-[280px] xl:max-w-md" title="{{ order.productName }}">{{ order.productName }}</span>
+            <td class="px-3">
+              <span class="text-sm font-bold text-morsys-text truncate block" title="{{ order.productName }}">{{ order.productName }}</span>
             </td>
-            <td class="px-4 data-grid-numeric font-bold text-sm text-morsys-text">{{ order.quantity }}</td>
-            <td class="px-4 text-center">
+            <td class="px-3 data-grid-numeric font-bold text-sm text-morsys-text">{{ order.quantity }}</td>
+            <td class="px-3 text-center">
               <span class="badge"
                     [ngClass]="{
                       'bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/30': order.priority === 'High',
@@ -73,18 +89,18 @@
                 {{ 'APP.PRIORITY.' + order.priority | translate }}
               </span>
             </td>
-            <td class="px-4 text-center text-sm text-morsys-muted font-medium italic data-grid-numeric">{{ order.lotNumber || '---' }}</td>
-            <td class="px-4 text-sm text-morsys-text font-semibold uppercase">{{ order.vendor || '---' }}</td>
-            <td class="px-4 data-grid-numeric text-sm font-bold text-morsys-text">
+            <td class="px-3 text-center text-sm text-morsys-muted font-medium italic data-grid-numeric truncate" title="{{ order.lotNumber || '' }}">{{ order.lotNumber || '---' }}</td>
+            <td class="px-3 text-sm text-morsys-text font-semibold uppercase">
+              <span class="truncate block" title="{{ order.vendor || '' }}">{{ order.vendor || '---' }}</span>
+            </td>
+            <td class="px-3 data-grid-numeric text-sm font-bold text-morsys-text whitespace-nowrap">
               {{ order.weightKg ? (order.weightKg | number:'1.2-2') + ' kg' : '---' }}
             </td>
-            <td class="px-4 text-sm text-morsys-text font-medium">
-              <div class="max-w-[180px] xl:max-w-[280px] truncate" title="{{ order.customerName }}">
-                {{ order.customerName || '---' }}
-              </div>
+            <td class="px-3 text-sm text-morsys-text font-medium">
+              <span class="truncate block" title="{{ order.customerName || '' }}">{{ order.customerName || '---' }}</span>
             </td>
-            <td class="px-4 text-sm text-morsys-muted font-medium">{{ (order.estimatedDeliveryDate | date:'shortDate') || '---' }}</td>
-            <td class="px-4 text-center">
+            <td class="px-3 text-sm text-morsys-muted font-medium whitespace-nowrap">{{ (order.estimatedDeliveryDate | date:'shortDate') || '---' }}</td>
+            <td class="px-3 text-center">
               <span [ngClass]="{
                       'badge--created': order.status === 'Created',
                       'badge--inprogress': order.status === 'InProgress',
@@ -93,27 +109,29 @@
                 {{ 'APP.STATUS.' + order.status | translate }}
               </span>
             </td>
-            <td class="px-4 text-xs font-mono text-morsys-muted font-medium">{{ order.createdAt | date:'short' }}</td>
-            <td class="sticky right-0 z-20 bg-inherit group-hover:bg-slate-100 dark:group-hover:bg-slate-700/50 px-4 border-l border-morsys-border/50 text-center shadow-[-4px_0_10px_-4px_rgba(0,0,0,0.08)]">
-              <div class="flex items-center justify-center gap-2">
+            <td class="px-3 text-xs font-mono text-morsys-muted font-medium whitespace-nowrap">{{ order.createdAt | date:'short' }}</td>
+            <td class="sticky right-0 z-20 px-3 border-l border-morsys-border/50 shadow-[-4px_0_8px_-4px_rgba(0,0,0,0.2)]
+                       bg-white group-even:bg-slate-50 group-hover:bg-slate-100
+                       dark:bg-morsys-surface dark:group-even:bg-slate-800 dark:group-hover:bg-slate-700">
+              <div class="flex items-center justify-center gap-1.5 flex-nowrap">
                 @if (order.status === 'Created') {
                   <button (click)="openReceiveModal(order.id)"
-                          class="px-3 py-1 border border-morsys-border text-morsys-text hover:bg-morsys-primary hover:text-white hover:border-morsys-primary text-[10px] font-black rounded-lg transition-all active:scale-95 uppercase tracking-widest whitespace-nowrap">
+                          class="px-2.5 py-1 border border-morsys-border text-morsys-text hover:bg-morsys-primary hover:text-white hover:border-morsys-primary text-[10px] font-black rounded-lg transition-all active:scale-95 uppercase tracking-widest whitespace-nowrap">
                     {{ 'APP.ACTIONS.RECEIVE' | translate }}
                   </button>
                 } @else if (order.status === 'InProgress') {
                   <button (click)="openHistoryModal(order)"
-                          class="p-1.5 border border-morsys-border text-morsys-muted hover:text-blue-500 hover:border-blue-500/50 rounded transition-all active:scale-95 bg-morsys-surface"
+                          class="p-1.5 border border-morsys-border text-morsys-muted hover:text-blue-500 hover:border-blue-500/50 rounded transition-all active:scale-95 shrink-0"
                           title="Ver Historial">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                   </button>
                   <button (click)="finalizeOrder(order)"
-                          class="px-3 py-1 badge--completed bg-aquamarine/10 hover:bg-aquamarine hover:text-aquamarine-darkest text-[10px] font-black rounded-lg transition-all active:scale-95 uppercase tracking-widest whitespace-nowrap border border-aquamarine/40">
+                          class="px-2.5 py-1 badge--completed bg-aquamarine/10 hover:bg-aquamarine hover:text-aquamarine-darkest text-[10px] font-black rounded-lg transition-all active:scale-95 uppercase tracking-widest whitespace-nowrap border border-aquamarine/40 shrink-0">
                     ✅ {{ 'APP.ACTIONS.FINISH' | translate }}
                   </button>
                 } @else {
                   <button (click)="openHistoryModal(order)"
-                          class="px-3 py-1 border border-morsys-border text-morsys-muted hover:border-morsys-text hover:text-morsys-text text-[10px] font-black rounded-lg transition-all active:scale-95 uppercase tracking-widest whitespace-nowrap">
+                          class="px-2.5 py-1 border border-morsys-border text-morsys-muted hover:border-morsys-text hover:text-morsys-text text-[10px] font-black rounded-lg transition-all active:scale-95 uppercase tracking-widest whitespace-nowrap">
                     {{ 'APP.ACTIONS.DETAILS' | translate }}
                   </button>
                 }
@@ -181,9 +199,9 @@
 </div>
 
 <!-- ══════════════════════════════════════════════════════════ -->
-<!-- MOBILE: Card Stack (below sm)                             -->
+<!-- TABLET / MOBILE: Card Stack (below lg)                    -->
 <!-- ══════════════════════════════════════════════════════════ -->
-<div class="flex sm:hidden flex-col gap-3">
+<div class="flex lg:hidden flex-col gap-3">
 
   @for (order of orders(); track order.id) {
     <div class="card p-4 flex flex-col gap-3">

@@ -1,3 +1,11 @@
+/* Sticky columns need opaque backgrounds so scrolled cells never bleed through. */
+:host ::ng-deep table {
+  th.sticky,
+  td.sticky {
+    background-clip: padding-box;
+  }
+}
+
 .order-list {
   padding: 2rem;
   max-width: 1200px;

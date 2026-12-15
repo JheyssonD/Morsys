@@ -4,6 +4,7 @@ import { OrderService } from '../../../core/services/order.service';
 import { NotificationService } from '../../../core/services/notification.service';
 import { of } from 'rxjs';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { TranslateModule } from '@ngx-translate/core';
 import { vi } from 'vitest';
 
 class MockOrderService {
@@ -32,7 +33,7 @@ describe('OrderHistoryModalComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [OrderHistoryModalComponent, HttpClientTestingModule],
+      imports: [OrderHistoryModalComponent, HttpClientTestingModule, TranslateModule.forRoot()],
       providers: [
         { provide: OrderService, useClass: MockOrderService },
         { provide: NotificationService, useClass: MockNotificationService }

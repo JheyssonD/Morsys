@@ -1,89 +1,188 @@
-# MORSYS - Manufacturing Order Receiving System
+# MORSYS
 
-MORSYS is a production-ready MVP application built using **.NET 10** (Minimal APIs, Vertical Slice Architecture) and **Angular 22** (Standalone Components, Signals).
+**Manufacturing Order Receiving System** — a production-oriented MVP for receiving, tracking, and auditing manufacturing orders.
 
----
+[![CI](https://github.com/JheyssonD/Morsys/actions/workflows/ci.yml/badge.svg)](https://github.com/JheyssonD/Morsys/actions/workflows/ci.yml)
+[![.NET](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
+[![Angular](https://img.shields.io/badge/Angular-21-DD0031?logo=angular&logoColor=white)](https://angular.dev/)
+[![SQL Server](https://img.shields.io/badge/SQL%20Server-2022-CC2927?logo=microsoftsqlserver&logoColor=white)](https://www.microsoft.com/sql-server)
+[![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)](https://docs.docker.com/compose/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-## 🚀 Deployment (Docker)
+Stack: **.NET 10** Minimal APIs (Vertical Slice Architecture) + **Angular 21** (standalone components, Signals) + SQL Server + JWT Identity.
 
-The easiest way to run the entire stack (SQL Server, Backend API, and Angular UI) is using Docker Compose. The environment is multi-stage dockerized for production efficiency.
-
-### Prerequisites
-- Docker Desktop or Docker Engine installed.
-
-### Steps to Deploy
-1. Open a terminal at the root of the repository (`/Morsys`).
-2. Run the stack:
-   ```bash
-   docker-compose up -d --build
-   ```
-3. Test the connectivity:
-   - **Frontend UI:** `http://localhost:4200`
-   - **Backend API Health:** `http://localhost:5000/health`
-   - **SQL Server:** Exposed on `localhost:14333` (Credentials: `sa` / `Morsys@Dev2024!`)
-
-*Note: The frontend UI uses Nginx as a reverse proxy, forwarding API requests seamlessly to the backend container under `/api/*`.*
+> **Portfolio / demo MVP.** All passwords and JWT keys in this repo are **demo-only**. See [SECURITY.md](SECURITY.md).
 
 ---
 
-## 🔒 Authentication (JWT)
+## Quick start (one command)
 
-The MORSYS platform is secured using ASP.NET Core Identity with JWT Bearer authentication. All application endpoints (Orders, Locations) are protected.
-
-On application startup, the database automatically seeds role structures and test accounts. 
-You can log into the MVP portal using the following default administrator credentials:
-- **Email**: `admin@morsys.com`
-- **Password**: `Admin@Morsys2024!`
-
----
-
-## 💻 Local Development
-
-If you prefer to run the components independently for development:
-
-### 1. Database
-Ensure you have a local SQL Server instance or use the Docker one:
 ```bash
-docker-compose up -d sql-server
+docker compose up -d --build
 ```
 
-### 2. Backend API (.NET 10)
-Navigate to the API folder, ensure the database is generated (if first time), and run:
+| Service | URL |
+|---------|-----|
+| UI | http://localhost:4200 |
+| API health | http://localhost:5000/health |
+| SQL Server | `localhost:14333` |
+
+> Requires Docker Desktop (or Engine). The UI Nginx container proxies `/api/*` to the API. Optional overrides: copy [`.env.example`](.env.example) to `.env`.
+
+---
+
+## Demo credentials (local / Docker only)
+
+Seeded automatically on API startup. **Do not use these values in production.**
+
+| Role | Email | Password |
+|------|-------|----------|
+| Admin | `admin@morsys.com` | `Admin@Morsys2024!` |
+| Supervisor | `sup@morsys.com` | `Sup@Morsys2024!` |
+| Operator | `op@morsys.com` | `Op@Morsys2024!` |
+
+| Resource | User | Password |
+|----------|------|----------|
+| SQL Server (`sa`) | `sa` | `Morsys@Dev2024!` |
+
+---
+
+## Screenshots
+
+| Login | Orders list |
+|-------|-------------|
+| ![Login](docs/screenshots/login.png) | ![Orders](docs/screenshots/orders-list.png) |
+
+| Create order | Receive order |
+|--------------|---------------|
+| ![Create](docs/screenshots/create-order.png) | ![Receive](docs/screenshots/receive-order.png) |
+
+| Order history / audit trail | Mobile layout |
+|-----------------------------|---------------|
+| ![History](docs/screenshots/order-history.png) | ![Mobile](docs/screenshots/mobile.png) |
+
+| Dark mode |
+|-----------|
+| ![Dark mode](docs/screenshots/dark-mode.png) |
+
+---
+
+## Architecture
+
+```mermaid
+flowchart TB
+  subgraph client [Angular_21_UI]
+    Login[Login_JWT]
+    Orders[Orders_list_modals]
+    Theme[Dark_light_i18n]
+  end
+
+  subgraph api [NET_10_Minimal_API]
+    Endpoints[Feature_endpoints]
+    Validators[FluentValidation]
+    Handlers[Slice_handlers]
+    Identity[ASP_NET_Identity_JWT]
+  end
+
+  subgraph data [SQL_Server]
+    OrdersTable[Orders]
+    Events[OrderEvents_audit]
+    Locations[Locations]
+  end
+
+  Login --> Identity
+  Orders --> Endpoints
+  Endpoints --> Validators --> Handlers
+  Handlers --> OrdersTable
+  Handlers --> Events
+  Handlers --> Locations
+```
+
+**Vertical Slice flow:** HTTP request → endpoint → FluentValidation → handler → EF Core → `OrderEvent` audit trail on every state change.
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for design notes.
+
+---
+
+## Local development
+
+### Database only (Docker)
+
+```bash
+docker compose up -d sql-server
+```
+
+Connection string (also in `src/Morsys.Api/appsettings.Development.json`):
+
+```
+Server=localhost,14333;Database=MorsysDb;User Id=sa;Password=Morsys@Dev2024!;TrustServerCertificate=True
+```
+
+### Backend (.NET 10)
+
 ```bash
 cd src/Morsys.Api
-dotnet ef database update
-dotnet run
+dotnet run --launch-profile http
 ```
-*The API will be available at `https://localhost:5001` or `http://localhost:5000` depending on `launchSettings.json`.*
 
-### 3. Frontend UI (Angular 22)
-Navigate to the UI folder, install dependencies, and start the development server:
+API: http://localhost:5161 — migrations and demo users run on startup. Override JWT with env `Jwt__Key` (see `.env.example`).
+
+### Frontend (Angular 21)
+
 ```bash
 cd ui/morsys-ui
 npm install
 npm start
 ```
-*The UI will be available at `http://localhost:4200` with hot-reload enabled.*
+
+UI: http://localhost:4200 — `proxy.conf.json` forwards `/api` to the local API.
 
 ---
 
-## 🧪 Testing
+## Testing
 
-### Backend (xUnit)
+### Automatic CI (push / PR)
+
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) builds the API, runs **unit** tests, and builds/tests the Angular app.
+
 ```bash
-cd tests/Morsys.Tests.Integration
-dotnet test
+dotnet test tests/Morsys.Tests.Unit
+cd ui/morsys-ui && npm run test
 ```
 
-### Frontend (Unit / Vitest)
+### Integration tests (manual)
+
+[`.github/workflows/integration.yml`](.github/workflows/integration.yml) runs on **workflow_dispatch** with a SQL Server service container.
+
+Locally (SQL on `localhost:14333`):
+
 ```bash
-cd ui/morsys-ui
-npm run test
+dotnet test tests/Morsys.Tests.Integration
 ```
 
-### Visual & Acceptance Testing (Browser)
-To visually test the application, layouts, and data interactions directly in a browser:
-1. Ensure the backend and frontend are running (via Docker or locally).
-2. Open your preferred browser and navigate to `http://localhost:4200`.
-3. Open the **Developer Tools (F12)** to test responsiveness (e.g., 1080p, 2K) and track XHR Network requests to the `/api/*` endpoints.
-4. **Locales**: Use the Language Switcher in the top header to instantly verify i18n translations across the components.
+Optional override: `MORSYS_TEST_CONNECTION` environment variable.
+
+---
+
+## Tech stack
+
+| Layer | Technology |
+|-------|------------|
+| API | .NET 10, Minimal APIs, EF Core, FluentValidation, ASP.NET Identity + JWT |
+| UI | Angular 21, Signals, standalone components, Tailwind, ngx-translate, Vitest |
+| Data | SQL Server 2022 |
+| Ops | Docker Compose, Nginx reverse proxy, GitHub Actions |
+
+---
+
+## GitHub repository About
+
+- **URL:** https://github.com/JheyssonD/Morsys
+- **Description:** `Manufacturing Order Receiving System — .NET 10 Minimal APIs + Angular 21, Vertical Slice Architecture, JWT, Docker Compose`
+- **Topics:** `dotnet`, `csharp`, `angular`, `minimal-apis`, `vertical-slice-architecture`, `sql-server`, `jwt`, `docker`, `docker-compose`, `manufacturing`, `ef-core`, `fluentvalidation`, `portfolio`
+
+---
+
+## License
+
+[MIT](LICENSE) — portfolio / demo MVP. Demo credentials and JWT signing keys are for **local use only** ([SECURITY.md](SECURITY.md)).
